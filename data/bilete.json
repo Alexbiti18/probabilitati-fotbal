@@ -1,0 +1,200 @@
+{
+ "days": [
+  {
+   "day": "2026-12-02",
+   "created": "2026-12-02T17:44:14.227Z",
+   "rules": {
+    "margin": 0.06,
+    "pMin": 0.55,
+    "estMin": 1.1,
+    "nMin": 20,
+    "n": 38,
+    "source": "cotele medii ale caselor"
+   },
+   "note": "Refăcute la 19:44 cu cotele medii ale caselor de pariuri (varianta de mai devreme folosea doar modelul). Niciun meci de pe ele nu începuse.",
+   "skipped": [
+    "Real Sociedad – Real Madrid: începe prea curând"
+   ],
+   "tickets": [
+    {
+     "id": "c2",
+     "name": "Biletul de cota 2",
+     "band": [
+      2,
+      2.35
+     ],
+     "legs": [
+      {
+       "utc": "2026-12-02T20:15:00Z",
+       "comp": "epl",
+       "home": "Bournemouth",
+       "away": "Brighton",
+       "mk": "u35",
+       "p": 0.664,
+       "pm": 0.6796,
+       "src": "case",
+       "fair": 1.506,
+       "est": 1.4208,
+       "real": false,
+       "res": null,
+       "score": null
+      },
+      {
+       "utc": "2026-12-02T20:15:00Z",
+       "comp": "epl",
+       "home": "Aston Villa",
+       "away": "Everton",
+       "mk": "u35",
+       "p": 0.6696,
+       "pm": 0.6646,
+       "src": "case",
+       "fair": 1.4934,
+       "est": 1.4089,
+       "real": false,
+       "res": null,
+       "score": null
+      }
+     ],
+     "p": 0.4446,
+     "fair": 2.2491,
+     "est": 2.0017,
+     "status": "în joc"
+    },
+    {
+     "id": "c34",
+     "name": "Biletul de cota 3–4",
+     "band": [
+      3,
+      4
+     ],
+     "legs": [
+      {
+       "utc": "2026-12-02T19:30:00Z",
+       "comp": "epl",
+       "home": "Chelsea",
+       "away": "Crystal Palace",
+       "mk": "o25",
+       "p": 0.637,
+       "pm": 0.6138,
+       "src": "case",
+       "fair": 1.5699,
+       "est": 1.47,
+       "real": true,
+       "res": null,
+       "score": null
+      },
+      {
+       "utc": "2026-12-02T20:15:00Z",
+       "comp": "epl",
+       "home": "Newcastle",
+       "away": "Manchester United",
+       "mk": "o25",
+       "p": 0.6437,
+       "pm": 0.5997,
+       "src": "case",
+       "fair": 1.5535,
+       "est": 1.45,
+       "real": true,
+       "res": null,
+       "score": null
+      },
+      {
+       "utc": "2026-12-02T20:15:00Z",
+       "comp": "epl",
+       "home": "Aston Villa",
+       "away": "Everton",
+       "mk": "u35",
+       "p": 0.6696,
+       "pm": 0.6646,
+       "src": "case",
+       "fair": 1.4934,
+       "est": 1.4089,
+       "real": false,
+       "res": null,
+       "score": null
+      }
+     ],
+     "p": 0.2746,
+     "fair": 3.6422,
+     "est": 3.0031,
+     "status": "în joc"
+    },
+    {
+     "id": "c6",
+     "name": "Biletul de cota 6+",
+     "band": [
+      6,
+      9
+     ],
+     "legs": [
+      {
+       "utc": "2026-12-02T19:30:00Z",
+       "comp": "epl",
+       "home": "Liverpool",
+       "away": "Sunderland",
+       "mk": "o25",
+       "p": 0.6046,
+       "pm": 0.5693,
+       "src": "case",
+       "fair": 1.654,
+       "est": 1.55,
+       "real": true,
+       "res": null,
+       "score": null
+      },
+      {
+       "utc": "2026-12-02T19:30:00Z",
+       "comp": "epl",
+       "home": "Manchester City",
+       "away": "Leeds United",
+       "mk": "gg",
+       "p": 0.5848,
+       "pm": 0.5858,
+       "src": "case",
+       "fair": 1.71,
+       "est": 1.6132,
+       "real": false,
+       "res": null,
+       "score": null
+      },
+      {
+       "utc": "2026-12-02T20:15:00Z",
+       "comp": "epl",
+       "home": "Brentford",
+       "away": "Arsenal",
+       "mk": "gg",
+       "p": 0.558,
+       "pm": 0.5746,
+       "src": "case",
+       "fair": 1.7921,
+       "est": 1.6907,
+       "real": false,
+       "res": null,
+       "score": null
+      },
+      {
+       "utc": "2026-12-02T20:15:00Z",
+       "comp": "epl",
+       "home": "Bournemouth",
+       "away": "Brighton",
+       "mk": "u35",
+       "p": 0.664,
+       "pm": 0.6796,
+       "src": "case",
+       "fair": 1.506,
+       "est": 1.4208,
+       "real": false,
+       "res": null,
+       "score": null
+      }
+     ],
+     "p": 0.131,
+     "fair": 7.6335,
+     "est": 6.0063,
+     "status": "în joc"
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-02T17:44:14.228Z"
+}

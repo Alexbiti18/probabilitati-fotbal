@@ -1,0 +1,35 @@
+{
+ "day": "2026-12-04",
+ "updated": "2026-12-02T20:59:33.943Z",
+ "source": "https://www.football-data.org/",
+ "matches": [
+  {
+   "utc": "2026-12-04T19:30:00Z",
+   "comp": "bund",
+   "home": "Bayern München",
+   "away": "SC Paderborn",
+   "status": "TIMED"
+  },
+  {
+   "utc": "2026-12-04T19:45:00Z",
+   "comp": "l1",
+   "home": "Toulouse",
+   "away": "Paris Saint-Germain",
+   "status": "TIMED"
+  },
+  {
+   "utc": "2026-12-04T19:45:00Z",
+   "comp": "seriea",
+   "home": "Bologna",
+   "away": "Roma",
+   "status": "TIMED"
+  },
+  {
+   "utc": "2026-12-04T20:00:00Z",
+   "comp": "liga",
+   "home": "Alavés",
+   "away": "Espanyol",
+   "status": "TIMED"
+  }
+ ]
+}

@@ -1,0 +1,1553 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilități meciuri fotbal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE unealtă de zi cu zi pentru un pariant, cerută „ca la o casă de pariuri”: întâi verdictul, apoi cifrele, apoi detaliile
+   IDEA oferta unei case de pariuri: ligi pe carduri, câte un rând pe meci, cotele în căsuțe 1-X-2
+   PICTURE căsuțele 1-X-2 cu cota corectă și șansa (bara verde din căsuță), iar pe pagina meciului tabela mare cu bara 1X2
+   COLOUR fundal albastru-noapte fix, carduri ardezie, verde pentru acțiuni și gazde, auriu pentru „valoare” și oaspeți, roșu doar la înfrângeri
+   TYPE Barlow Condensed 800 pentru nume și cote + Barlow pentru text
+   LAYOUT bară de sus cu trei pagini; azi = banner rotunjit, filtrul de ligi, apoi cardurile ligilor; meci = banner cu alegerea și tabela, apoi secțiuni; sub 600px o coloană */
+:root{color-scheme:dark;
+--bg:#0c111b;--top:#080c14;--card:#141c2a;--head:#192335;--panel:#101724;--tile:#1e293b;--tileh:#27354b;--rowh:#172133;
+--ink:#eef2f8;--mut:#97a3b9;--line:#243045;--in:#0e1522;--soft:#1c2637;
+--acc:#1fc16b;--acch:#2ad57a;--accink:#03170b;--yel:#ffc93c;--red:#ff5b4f;--good:#43df8e;--warnbg:#272111;--slate:#3b4a63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--acch)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-family:"Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+h1{font:800 clamp(32px,4.4vw,46px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font:800 clamp(24px,3vw,30px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px;text-wrap:balance}
+h3{font:700 20px/1.15 "Barlow Condensed",sans-serif;margin:0 0 8px}
+.lead{margin:0 0 18px;color:var(--mut);max-width:68ch}
+.small{font-size:13px;color:var(--mut)}
+.hide{display:none!important}
+.view[hidden]{display:none}
+
+/* bara de sus */
+.appbar{position:sticky;top:0;z-index:20;background:var(--top);color:var(--ink);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.brand em{font-style:normal;color:var(--acc)}
+.brand svg{flex:none}
+.nav{display:flex;gap:6px;margin-left:auto}
+.nav a{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:999px;color:#c7d0de;text-decoration:none;font-weight:600;white-space:nowrap;background:var(--tile)}
+.nav a:hover{background:var(--tileh);color:#fff}
+.nav a[aria-current=page]{background:var(--acc);color:var(--accink)}
+.nav .count{font:700 12px Barlow,sans-serif;background:rgba(0,0,0,.22);border-radius:999px;padding:1px 7px}
+.nav a:not([aria-current=page]) .count{background:var(--acc);color:var(--accink)}
+.nav .s{display:none}
+@media(max-width:760px){.brand span{display:none}.nav{margin-left:0;flex:1;justify-content:flex-end}.nav .l{display:none}.nav .s{display:inline}.nav a{padding:0 12px}}
+.stick{display:none;border-top:1px solid var(--line)}
+.stick.show{display:block}
+.stick .wrap{display:flex;gap:14px;align-items:center;min-height:40px;font-size:14px;overflow:hidden}
+.stick b{font:800 17px "Barlow Condensed",sans-serif;color:var(--yel)}
+.stick .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* bannerele de sus */
+.top{padding-top:18px}
+.hero{position:relative;overflow:hidden;border-radius:16px;border:1px solid #23412f;padding:clamp(20px,3vw,32px);color:var(--ink);
+  background:radial-gradient(90% 160% at 100% 0%,rgba(31,193,107,.38),rgba(31,193,107,0) 60%),linear-gradient(120deg,#0f3322 0%,#11241c 38%,#121a28 100%)}
+.hero::before{content:"";position:absolute;right:-90px;top:50%;width:260px;height:260px;margin-top:-130px;border:2px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .sub{margin:6px 0 0;color:#cbd6e3;font-size:16px;max-width:60ch}
+.hero select,.hero input{background:rgba(5,10,18,.55);color:var(--ink);border-color:rgba(255,255,255,.16)}
+.hero label{color:#aebbcd}
+
+/* pagina „Meciurile de azi” */
+.azihead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.mascota{width:200px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.22);display:block}
+@media(max-width:600px){.azihead{grid-template-columns:minmax(0,1fr) 100px;gap:14px;align-items:start}.mascota{width:100px}}
+.aziset{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;font-size:15px;color:#d6dfeb}
+.aziset .small{color:#b8c5d6;font-size:14px}
+.lgbar{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:thin}
+.chip{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:#d4dbe6;font:600 14px Barlow,sans-serif;white-space:nowrap}
+.chip:hover{background:var(--tileh);border-color:var(--line)}
+.chip b{font:700 12px Barlow,sans-serif;background:rgba(255,255,255,.1);border-radius:999px;padding:1px 7px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.chip[aria-pressed=true] b{background:rgba(0,0,0,.18)}
+.legend{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.flag{display:inline-block;width:21px;height:14px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.fl-en{background:linear-gradient(#c8102e,#c8102e) center/100% 24% no-repeat,linear-gradient(#c8102e,#c8102e) center/24% 100% no-repeat,#fff}
+.fl-es{background:linear-gradient(#c60b1e 25%,#ffc400 25% 75%,#c60b1e 75%)}
+.fl-it{background:linear-gradient(90deg,#009246 33.4%,#fff 33.4% 66.6%,#ce2b37 66.6%)}
+.fl-de{background:linear-gradient(#111 33.4%,#dd0000 33.4% 66.6%,#ffce00 66.6%)}
+.fl-fr{background:linear-gradient(90deg,#0055a4 33.4%,#fff 33.4% 66.6%,#ef4135 66.6%)}
+.fl-ro{background:linear-gradient(90deg,#002b7f 33.4%,#fcd116 33.4% 66.6%,#ce1126 66.6%)}
+.fl-eu{background:radial-gradient(circle,#ffd200 0 2px,transparent 2.6px),#123a8c}
+.lg{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.lghead{margin:0;display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--head);border-bottom:1px solid var(--line);font:800 21px/1.1 "Barlow Condensed",sans-serif}
+.lghead span:last-child{margin-left:auto;font:600 13px Barlow,sans-serif;color:var(--mut);white-space:nowrap}
+.fx{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(250px,1.05fr) minmax(0,1fr) auto;grid-template-areas:"time teams odds verdict go" "time note note note note";gap:8px 18px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.fx:last-child{border-bottom:0}
+.fx:hover{background:var(--rowh)}
+.fx-time{grid-area:time;align-self:start;padding-top:3px;line-height:1.1}
+.fx-time b{display:block;font:800 22px/1 "Barlow Condensed",sans-serif}
+.fx-time small{font-size:12px;color:var(--mut)}
+.fx-time small.on{color:var(--red);font-weight:700}
+.fx-teams{grid-area:teams;font:700 19px/1.25 "Barlow Condensed",sans-serif}
+.fx-teams div{display:flex;align-items:center;gap:8px;padding:2px 0}
+.fx-odds{grid-area:odds;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.oc{display:grid;gap:5px}
+.ob{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"l b" "l s";align-items:center;column-gap:6px;min-height:50px;padding:5px 10px 7px;border-radius:9px;background:var(--tile);border:1px solid transparent}
+.ob .ol{grid-area:l;font:700 14px Barlow,sans-serif;color:var(--mut)}
+.ob b{grid-area:b;text-align:right;font:800 21px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ob small{grid-area:s;text-align:right;font-size:12px;color:var(--mut);line-height:1.2}
+.ob i{position:absolute;left:0;bottom:0;height:3px;background:var(--acc)}
+.ob.hot{border-color:var(--yel);background:rgba(255,201,60,.13)}
+.ob.hot b{color:var(--yel)}.ob.hot i{background:var(--yel)}
+.oi{min-height:38px;padding:4px 6px;text-align:center;font-size:16px;border-radius:8px}
+.oi::placeholder{color:#6c7891}
+.fx-verdict{grid-area:verdict;font-size:13px;color:var(--mut)}
+.fx-go{grid-area:go}
+.fx-note{grid-area:note;font-size:13px;color:var(--mut)}
+.fx-note:empty{display:none}
+.fx-note>span:empty{display:none}
+.fx-note:has(>span:empty:only-child){display:none}
+.fx-note b{color:var(--ink)}
+.mks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2px}
+.mk{display:inline-flex;gap:6px;align-items:center;border-radius:7px;padding:3px 9px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--mut);white-space:nowrap}
+.mk b{font:800 15px "Barlow Condensed",sans-serif;color:var(--ink)}
+.tag{display:inline-block;border-radius:7px;padding:4px 10px;font-weight:700;font-size:14px;margin-bottom:4px}
+.tag.good{background:rgba(255,201,60,.15);color:var(--yel);border:1px solid rgba(255,201,60,.45)}
+.tag.no{background:var(--soft);color:#b4bfd0}
+.tag.wait{border:1px dashed #3a4760;color:var(--mut);font-weight:600}
+@media(max-width:1000px){.fx{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"time teams go" "time odds verdict" "time note note"}.fx-go{justify-self:end}}
+@media(max-width:600px){.fx{grid-template-columns:46px minmax(0,1fr);grid-template-areas:"time teams" "odds odds" "verdict verdict" "note note" "go go";gap:10px 12px;padding:14px 12px}.fx-go{justify-self:stretch}.fx-go button{width:100%}}
+
+.xibox{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.xibox h2{display:flex;align-items:center;gap:10px;font-size:24px;margin:0 0 4px}
+.xibox h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(31,193,107,.2)}
+.xibox p{margin:0 0 10px;font-size:15px;color:var(--mut);max-width:80ch}
+.xibox p b{color:var(--ink)}
+.xichips{display:flex;flex-wrap:wrap;gap:6px}
+.xs{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;background:var(--tile);border:1px solid transparent;color:#b4bfd0;white-space:nowrap}
+.xs.ok{background:rgba(31,193,107,.14);border-color:rgba(31,193,107,.45);color:var(--good)}
+.xist{margin-top:4px;font:600 12px Barlow,sans-serif;color:var(--mut)}
+.xist .ok{color:var(--good)}
+.xi2{margin:4px 0 2px}
+.xi2 summary{min-height:36px;font-size:14px;color:var(--good)}
+.xi2g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;margin:4px 0 8px;color:var(--ink)}
+.xi2g ol{margin:4px 0 0;padding-left:22px;font-size:14px;line-height:1.55}
+.xi2g .pos{display:inline-block;min-width:66px;font-size:12px;color:var(--mut)}
+@media(max-width:600px){.xi2g{grid-template-columns:minmax(0,1fr)}}
+
+/* pagina „Analiză meci” */
+.picker{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-top:18px}
+@media(max-width:820px){.picker{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.picker .cmp{grid-column:1/-1}.picker .sw{grid-column:1/-1;order:5}}
+.picker label{display:block;font-size:13px;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:10px;font-size:15px;color:#d6dfeb}
+.opts label{display:flex;gap:8px;align-items:center;min-height:44px;margin:0;color:inherit;font-size:15px}
+.opts input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.opts .ref{display:flex;align-items:center;gap:8px}.opts .ref input{width:6.5em}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:rgba(5,10,18,.5);border:1px solid rgba(255,255,255,.12)}
+.seg button{border:0;border-radius:999px;background:transparent;color:var(--ink);min-height:36px;padding:0 13px}
+.seg button:hover{background:rgba(255,255,255,.08)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+.board{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.side{display:flex;align-items:center;gap:14px}.side.away{flex-direction:row-reverse;text-align:right}
+.crest{width:clamp(54px,8vw,76px);height:clamp(54px,8vw,76px);border-radius:50%;display:grid;place-items:center;font:800 clamp(20px,3vw,28px) "Barlow Condensed",sans-serif;flex:none;border:3px solid rgba(255,255,255,.85);color:#fff}
+.tname{font:800 clamp(26px,4vw,46px)/1 "Barlow Condensed",sans-serif;text-wrap:balance}
+.tsub{font-size:14px;color:#aebbcd;margin-top:4px}
+.vs{font:600 14px Barlow,sans-serif;color:#aebbcd;text-align:center}
+.vs b{display:block;font:800 clamp(26px,4vw,38px)/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{grid-column:1/-1;order:3}.side,.side.away{flex-direction:column;text-align:center;gap:8px}}
+.bar{display:flex;height:50px;border-radius:12px;overflow:hidden;background:rgba(5,10,18,.55);margin-top:22px}
+.bar div{display:flex;align-items:center;justify-content:center;font:800 clamp(18px,3vw,26px) "Barlow Condensed",sans-serif;transition:width .5s ease;white-space:nowrap;overflow:hidden}
+.b1{background:var(--acc);color:var(--accink)}.bx{background:var(--slate);color:#fff}.b2{background:var(--yel);color:#231a00}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.three>div{background:rgba(5,10,18,.45);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;text-align:center}
+.three b{display:block;font:800 clamp(28px,5vw,44px)/1.05 "Barlow Condensed",sans-serif}
+.three small{color:#aebbcd;font-size:13px;display:block}
+.three div:first-child b{color:var(--acch)}.three div:last-child b{color:var(--yel)}
+.verdict{margin:20px 0 0;max-width:68ch;font-size:clamp(17px,2vw,20px);line-height:1.45}
+.verdict b{color:var(--yel)}
+.conf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+.hero .pill{background:rgba(255,255,255,.1);color:#dfe6ef}
+.lv0{background:var(--soft);color:var(--mut)}.lv1{background:#3a1a18;color:#ff9b8a}
+.lv2{background:#332a0c;color:#f6d860}.lv3{background:#0f3322;color:#6ee7a4}.lv4{background:#11452c;color:#8af0b6}
+.sec{padding:clamp(26px,3.6vw,40px) 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sechead{display:flex;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:16px}
+.sechead .tabs{margin-left:auto}
+.sechead .lead{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cards{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.ins{background:var(--card)}
+.ins h3{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 15px Barlow,sans-serif;color:var(--mut);margin:0 0 6px}
+.ins .big{font:800 40px/1 "Barlow Condensed",sans-serif}
+.ins .big small{font-size:20px;color:var(--mut);font-weight:700}
+.ins p{margin:8px 0 0;font-size:15px}
+.ask{background:var(--warnbg);border:1px solid #4a3d16;border-radius:12px;padding:14px;margin-top:14px}
+.ask q{display:block;font-style:italic;margin:6px 0 10px}
+.vsgrid{display:grid;gap:4px}
+.vrow{display:grid;grid-template-columns:4.2em minmax(0,1fr) minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.vrow .lab{text-align:center;font-size:14px;line-height:1.25}.vrow .lab small{display:block;color:var(--mut);font-size:12px}
+.vrow .v{font:800 22px "Barlow Condensed",sans-serif;text-align:right}.vrow .v.r{text-align:left}
+.vrow .v.win{color:var(--good)}
+.hb{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex}
+.hb.l{justify-content:flex-end}.hb i{display:block;height:100%;border-radius:6px}
+.hb.l i{background:var(--acc)}.hb.r i{background:var(--yel)}
+@media(max-width:600px){.vrow{grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr) 3.2em;row-gap:4px}.vrow .lab{grid-column:1/-1;order:-1;text-align:left}}
+.vhead{display:flex;justify-content:space-between;gap:10px;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.vhead span{display:flex;align-items:center;gap:8px}
+.formrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.form{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.formrow>div:last-child .form{justify-content:flex-end}.formrow>div:last-child{text-align:right}
+.form span{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font:700 13px "Barlow Condensed",sans-serif;color:#fff}
+.fV{background:#159a52}.fE{background:#56637a}.fI{background:#d9443a}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.tabs button{border:0;border-radius:999px;background:transparent;min-height:38px;padding:0 14px;color:#c7d0de}
+.tabs button:hover{background:var(--tile)}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--accink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tbody tr:hover td{background:var(--rowh)}
+td input{min-height:36px;padding:5px 6px;width:5.5em;text-align:right}
+.meter{height:6px;background:var(--soft);border-radius:3px;margin-top:4px;overflow:hidden;min-width:70px}.meter i{display:block;height:100%;background:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.heat{display:grid;grid-template-columns:30px repeat(6,minmax(0,1fr));gap:3px;font-size:13px;max-width:520px}
+.heat div{text-align:center;padding:9px 0;border-radius:5px}
+.heat .h{color:var(--mut);font-weight:600}
+.val{color:var(--good);font-weight:700}.neg{color:var(--mut)}
+.scroll{overflow-x:auto}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--in);border:1px solid #2b3851;border-radius:8px;padding:9px 10px;min-height:44px}
+input:hover,select:hover{border-color:#3d4d6b}
+textarea{min-height:110px;font:14px/1.4 ui-monospace,monospace}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tileh)}
+button.sm{min-height:36px;padding:0 10px;font-size:14px}
+button.go{background:var(--acc);color:var(--accink);border-color:var(--acc);min-height:40px;padding:0 16px;font-size:15px;font-weight:700;border-radius:999px;white-space:nowrap}
+button.go:hover{background:var(--acch)}
+.hero button.ghost{width:100%;background:rgba(5,10,18,.45);color:var(--ink);border-color:rgba(255,255,255,.18)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.warn{background:var(--warnbg);border:1px solid #4a3d16;border-radius:10px;padding:12px;margin:10px 0}.warn p{margin:0 0 6px}
+.inj{display:grid;grid-template-columns:auto minmax(0,1fr) 8.5em;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.inj input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.inj select{min-height:36px;padding:4px 6px;font-size:14px}
+.inj .who small{display:block;color:var(--mut);font-size:13px}
+.inj.off .who{text-decoration:line-through;color:var(--mut)}
+.addinj{display:grid;grid-template-columns:minmax(0,1fr) 6.5em 7.5em auto;gap:6px;margin-top:8px}
+@media(max-width:520px){.addinj{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.xi{columns:2;margin:6px 0 4px;padding-left:22px;font-size:15px}.xi li{break-inside:avoid;padding:2px 0}.xi .pos{display:inline-block;min-width:74px;font-size:12px;color:var(--mut)}
+.src a{color:inherit;overflow-wrap:anywhere}
+.msg{font-size:14px;margin-top:8px;min-height:1.4em}
+.tcard h3{display:flex;align-items:center;gap:10px;font-size:24px;flex-wrap:wrap}
+.tcard h4{font:700 19px "Barlow Condensed",sans-serif;margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.crest.mini{width:28px;height:28px;border-width:2px;font-size:12px;border-color:var(--card);box-shadow:0 0 0 1px #34425c}
+.nodatamsg{display:none}body.nodata .nodatamsg{display:block}body.nodata .needdata{display:none}
+body.nodata .bar div{background:#2a3346!important;color:var(--mut)!important}
+
+/* pagina „Cum funcționează” */
+.info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.info p{margin:0 0 12px;max-width:68ch}
+.info h3{margin-top:22px}
+.info h2{margin-bottom:12px}
+@media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px 0 40px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);background:var(--top)}
+footer .wrap{display:flex;align-items:center;gap:12px}
+.age{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--red);color:var(--ink);font:800 15px "Barlow Condensed",sans-serif}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+/* biletul */
+button.ob{width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:50px}
+button.ob:hover{background:var(--tileh)}
+.ob.sel{background:var(--acc);border-color:var(--acc)}
+.ob.sel b,.ob.sel .ol,.ob.sel small{color:var(--accink)}
+.ob.sel i{background:var(--accink);opacity:.3}
+button.mk{min-height:32px;cursor:pointer;font:inherit;font-size:13px}
+button.mk:hover{border-color:var(--acc);color:var(--ink)}
+button.mk.sel{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+button.mk.sel b{color:var(--accink)}
+.addslip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:14px;color:#cbd6e3}
+.addslip button.mk{min-height:38px;background:rgba(5,10,18,.5);border-color:rgba(255,255,255,.14);color:#dfe6ef}
+.slipbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--top);border-top:2px solid var(--acc);padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px))}
+.slipbar[hidden]{display:none}
+.slipbar .wrap{display:flex;align-items:center;gap:8px 16px}
+.slipbar .n{display:grid;place-items:center;flex:none;min-width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--accink);font:800 17px "Barlow Condensed",sans-serif}
+.slipbar .sum{display:flex;gap:2px 16px;flex-wrap:wrap;font-size:14px;color:var(--mut);line-height:1.3}
+.slipbar .sum b{font:800 19px "Barlow Condensed",sans-serif;color:var(--ink)}
+.slipbar a.go{margin-left:auto;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none;white-space:nowrap}
+body.hasslip{padding-bottom:70px}
+.slipgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin:16px 0 30px}
+@media(max-width:860px){.slipgrid{grid-template-columns:minmax(0,1fr)}}
+.slipsum{position:sticky;top:76px}
+.slh{display:grid;grid-template-columns:66px minmax(0,1fr) 6.2em 4.4em minmax(0,8em) 40px;gap:12px;font-size:12px;color:var(--mut);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.slh span:nth-child(4){text-align:right}
+.sl{display:grid;grid-template-columns:66px minmax(0,1fr) 6.2em 4.4em minmax(0,8em) 40px;grid-template-areas:"pk who odd ch cum x";gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sl .pk{grid-area:pk;text-align:center;border-radius:8px;padding:7px 4px;background:var(--acc);color:var(--accink);font:800 16px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.sl .who{grid-area:who}.sl .who b{display:block;font:700 18px/1.2 "Barlow Condensed",sans-serif}.sl .who small{display:block;color:var(--mut);font-size:13px}
+.sl .odd{grid-area:odd}.sl .odd input{min-height:40px;text-align:center;padding:4px}
+.sl .ch{grid-area:ch;text-align:right;font:800 21px "Barlow Condensed",sans-serif;white-space:nowrap}
+.sl .cum{grid-area:cum;font-size:12px;color:var(--mut);white-space:nowrap}
+.sl .cum .meter{height:8px;border-radius:4px;margin-top:3px}
+.sl .x{grid-area:x}.sl .x button{min-height:40px;width:40px;padding:0;border-radius:50%;font-size:18px}
+.sl.bad .ch{color:var(--mut);font-size:15px}
+@media(max-width:600px){.slh{display:none}.sl{grid-template-columns:66px minmax(0,1fr) 40px;grid-template-areas:"pk who x" "odd cum ch"}.sl .odd input{width:100%}}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.kv div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv dt{font-size:13px;color:var(--mut)}
+.kv dd{margin:2px 0 0;font:800 28px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.kv dd small{display:block;font:500 13px Barlow,sans-serif;color:var(--mut);white-space:normal}
+.kv .gold{color:var(--yel)}.kv .grn{color:var(--acch)}
+.slipsum p{margin:8px 0 0;font-size:15px}
+.empty{padding:22px 4px;text-align:left}
+a.chip{text-decoration:none}
+.empty p{margin:0 0 12px;color:var(--mut);max-width:56ch}
+/* biletele zilei */
+.tixbox{margin-top:16px}
+.tixhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.tixhead h2{margin:0}
+.tixhead p{margin:0;color:var(--mut);font-size:14px;max-width:80ch}
+.tixbtns{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:6px}
+.tixbtns .chip[disabled]{opacity:.6;cursor:wait}
+.tixmsg{width:100%;margin:2px 0 0!important;color:var(--ink)!important;font-weight:600}
+.tix.mine{border-color:rgba(255,201,60,.45)}
+.tixgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.tixgrid{grid-template-columns:minmax(0,1fr)}}
+.tix{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tix>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--head);border-bottom:1px dashed #33415a}
+.tix>header h3{margin:0;font-size:21px}
+.st{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.st.joc{background:var(--soft);color:#c7d0de}.st.win{background:rgba(31,193,107,.18);color:var(--good)}.st.lost{background:rgba(255,91,79,.16);color:#ff8f86}
+.tfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 16px 4px}
+.tfig small{display:block;font-size:12px;color:var(--mut)}
+.tfig b{font:800 34px/1 "Barlow Condensed",sans-serif}
+.tfig .o{color:var(--yel)}.tfig .c{color:var(--acch)}
+.tlegs{list-style:none;margin:0;padding:6px 16px 10px;flex:1}
+.tlegs li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.tlegs li:last-child{border-bottom:0}
+.tlegs .tt{font:800 16px "Barlow Condensed",sans-serif;color:var(--mut)}
+.tlegs .tm{font:700 16px/1.2 "Barlow Condensed",sans-serif}
+.tlegs .tm small{display:block;font:500 13px Barlow,sans-serif;color:var(--mut)}
+.tlegs .tm small b{color:var(--ink);font-weight:700}
+.tlegs .tp{text-align:right;font:800 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+.tlegs .tp small{display:block;font:500 12px Barlow,sans-serif;color:var(--mut)}
+.tlegs li.ok .tp{color:var(--good)}.tlegs li.ko .tp{color:#ff8f86}
+.tix>footer{padding:12px 16px 14px;border-top:1px dashed #33415a}
+.tix>footer button{width:100%}
+.tix.empty-t p{padding:0 16px;color:var(--mut)}
+.tixfix{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--yel);background:rgba(255,201,60,.08);color:var(--ink);font-size:13px;border-radius:4px}
+.tixnote{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.tixhist{margin:0 0 30px}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+@media(max-width:700px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hstats div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.hstats dt{font-size:13px;color:var(--mut)}.hstats dd{margin:2px 0 0;font:800 28px/1.1 "Barlow Condensed",sans-serif}
+.hstats dd small{display:block;font:500 12px Barlow,sans-serif;color:var(--mut)}
+.hday{margin-top:14px}
+.hday h3{font-size:19px;margin:0 0 4px}
+.hrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em 4.5em 6.5em;gap:6px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hrow .hl{color:var(--mut);font-size:13px}
+.hrow .hl span{white-space:nowrap}
+.hrow .n{text-align:right;font:800 18px "Barlow Condensed",sans-serif}
+@media(max-width:700px){.hrow{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"a c d" "b b b" "e e e"}.hrow>:nth-child(1){grid-area:a}.hrow>:nth-child(2){grid-area:b}.hrow>:nth-child(3){grid-area:c}.hrow>:nth-child(4){grid-area:d}.hrow>:nth-child(5){grid-area:e}}
+
+/* scuturi generice + alegerea echipei */
+.crest{width:clamp(54px,8vw,76px);height:auto;aspect-ratio:40/46;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;display:block;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.crest svg{display:block;width:100%;height:100%}
+.crest.mini{width:24px;height:auto;display:inline-block;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.board .crest{transition:transform .35s cubic-bezier(.34,1.5,.5,1)}
+.board:hover .crest{transform:scale(1.04)}
+.vh{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;border:0!important;min-height:0!important}
+.tpwrap{position:relative}
+.hero>.picker{z-index:6}
+.tpbtn{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;border-radius:10px;background:rgba(5,10,18,.55);border:1px solid rgba(255,255,255,.16);color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;text-align:left;transition:border-color .2s,background .2s}
+.tpbtn:hover{background:rgba(5,10,18,.75);border-color:rgba(255,255,255,.3)}
+.tpbtn[aria-expanded=true]{border-color:var(--acc);box-shadow:0 0 0 3px rgba(31,193,107,.2)}
+.tpbtn .crest.mini{width:28px}
+@media(max-width:600px){.tpbtn{gap:7px;padding:6px 8px;font-size:16px}.tpbtn .crest.mini{width:22px}}
+.tpbtn .tpn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpbtn .chev{width:18px;height:18px;color:var(--mut);transition:transform .25s}
+.tpbtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.tpbtn.pop .crest{animation:crPop .45s cubic-bezier(.34,1.6,.5,1)}
+@keyframes crPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.tpop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;min-width:260px;background:#0f1726;border:1px solid #2b3851;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);overflow:hidden;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;transition:opacity .18s,transform .18s}
+.tpop.on{opacity:1;transform:none}
+.tpsearch{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);color:var(--mut)}
+.tpsearch input{border:0;background:transparent;min-height:40px;padding:4px 2px;font-size:16px}
+.tpsearch input:focus{outline:none}
+.tplist{list-style:none;margin:0;padding:4px;max-height:min(340px,50vh);overflow-y:auto;overscroll-behavior:contain}
+.tplist [role=option]{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 10px;border-radius:8px;cursor:pointer;font:700 17px "Barlow Condensed",sans-serif}
+.tplist [role=option][aria-selected=true]{background:var(--tileh)}
+.tplist [role=option].cur{color:var(--acch)}
+.tplist [role=option] .crest.mini{width:24px;transition:transform .2s}
+.tplist [role=option][aria-selected=true] .crest{transform:scale(1.15) rotate(-4deg)}
+.tplist .tpn{flex:1;min-width:0}
+.tpd{font:600 11px Barlow,sans-serif;color:var(--good);background:rgba(31,193,107,.14);border-radius:999px;padding:1px 7px}
+.tpc{color:var(--acch)}
+.tpg{padding:10px 10px 4px;font:600 12px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tpe{padding:14px 10px;color:var(--mut);font-size:14px}
+.tpplus{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;border:1px dashed var(--mut);color:var(--mut);font-weight:700;flex:none}
+@media(prefers-reduced-motion:reduce){.tpop,.tpbtn .crest,.crest{transition:none!important;animation:none!important}}
+/* biletul site-ului: ieri / azi / mâine / poimâine — interactiv, animat */
+.sitebox{position:relative;margin-top:16px;background:var(--card);border:1px solid #2f5a42;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sitebox[hidden]{display:none}
+.sitehead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px;background:radial-gradient(80% 160% at 100% 0%,rgba(31,193,107,.28),transparent 60%),linear-gradient(120deg,#0f3322,#141c2a 72%);border-bottom:1px dashed #33415a}
+.sitehead h2{margin:0;font-size:27px;display:flex;align-items:center;gap:10px}
+.sitehead h2 svg{flex:none;animation:tkWiggle 4s ease-in-out 1s infinite}
+@keyframes tkWiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-10deg)}92%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
+.dayseg{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-left:auto;padding:4px;border-radius:999px;background:rgba(5,10,18,.55);border:1px solid rgba(255,255,255,.1);width:min(100%,460px)}
+.dayseg .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:999px;background:var(--acc);box-shadow:0 4px 16px rgba(31,193,107,.4);transform:translateX(calc(var(--i,1)*100%));transition:transform .42s cubic-bezier(.34,1.45,.5,1)}
+.dayseg button{position:relative;z-index:1;background:transparent;border:0;border-radius:999px;min-height:48px;padding:4px 4px;color:#c7d0de;line-height:1.1;font-weight:700;transition:color .25s}
+.dayseg button:hover{background:transparent;color:#fff}
+.dayseg button[aria-selected=true]{color:var(--accink)}
+.dayseg button small{display:block;font:500 11px Barlow,sans-serif;opacity:.85;margin-top:2px}
+.dd{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:2px;background:#56637a}
+.dd.s-win{background:var(--good)}.dd.s-lost{background:var(--red)}.dd.s-live{background:var(--yel);animation:pulse 1.6s ease-out infinite}
+[aria-selected=true] .dd{box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,201,60,.6)}70%{box-shadow:0 0 0 7px rgba(255,201,60,0)}100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}}
+.sitehelp{min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;background:rgba(5,10,18,.45);border-color:rgba(255,255,255,.14);color:#cbd6e3}
+.sitehelp:hover{background:rgba(5,10,18,.7)}
+.siterule{flex-basis:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.siterule.open{grid-template-rows:1fr}
+.siterule>div{overflow:hidden}
+.siterule p{margin:0;padding-top:2px;color:#cbd6e3;font-size:14px;max-width:80ch}
+.siteswipe{display:none;flex-basis:100%;font-size:12px;color:#9fb0c6}
+@media(max-width:600px){.siteswipe{display:block}}
+#siteBody{position:relative;touch-action:pan-y}
+.siteview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+@media(max-width:860px){.siteview{grid-template-columns:minmax(0,1fr)}.dayseg{margin-left:0;width:100%}}
+.anim-r{animation:slR .4s cubic-bezier(.2,.8,.2,1) both}.anim-l{animation:slL .4s cubic-bezier(.2,.8,.2,1) both}.anim-0{animation:fadeUp .45s ease both}
+@keyframes slR{from{opacity:0;transform:translateX(36px)}}@keyframes slL{from{opacity:0;transform:translateX(-36px)}}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+.sitecol{border-right:1px solid var(--line);padding-bottom:16px}
+@media(max-width:860px){.sitecol{border-right:0;border-bottom:1px solid var(--line)}}
+.sitetop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px 0}
+.sitetop .st{font-size:14px;padding:4px 12px;gap:7px}
+.sitetop .st.joc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yel);animation:pulse 1.6s ease-out infinite}
+.cd{font-size:13px;color:var(--mut)}.cd b{color:var(--ink)}
+.hero2{display:flex;align-items:center;gap:18px;padding:14px 16px 6px}
+.ring{position:relative;flex:none;width:104px;height:104px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--soft)}
+.ring .fg{stroke:url(#ringG);stroke-linecap:round;stroke-dasharray:226.2;stroke-dashoffset:226.2;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.ring b{font:800 26px "Barlow Condensed",sans-serif;color:var(--acch)}
+.ring small{font-size:11px;color:var(--mut);margin-top:3px}
+.oddbig small{display:block;font-size:12px;color:var(--mut)}
+.oddbig b{display:block;font:800 52px/1 "Barlow Condensed",sans-serif;color:var(--yel);font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(255,201,60,.25)}
+.legs2{list-style:none;margin:0;padding:4px 10px 6px}
+.legs2>li{border-bottom:1px solid var(--line);animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*90ms + 150ms)}
+.legs2>li:last-child{border-bottom:0}
+.leg{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto 18px;gap:4px 10px;align-items:center;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 6px;min-height:58px;color:var(--ink);font:inherit;transition:background .2s,transform .2s}
+.leg:hover{background:var(--rowh)}
+.leg:active{transform:scale(.99)}
+.leg .tt{font:800 16px "Barlow Condensed",sans-serif;color:var(--mut)}
+.leg .tm{font:700 17px/1.2 "Barlow Condensed",sans-serif}
+.leg .tm small{display:block;font:500 13px Barlow,sans-serif;color:var(--mut);margin-top:2px}
+.pick{display:inline-block;border-radius:6px;padding:0 7px;margin-right:4px;background:rgba(31,193,107,.16);color:var(--good);font-weight:700}
+.leg .tp{text-align:right;font:800 19px "Barlow Condensed",sans-serif;white-space:nowrap}
+.leg .tp small{display:block;font:500 12px Barlow,sans-serif;color:var(--mut)}
+.leg.ok .tp{color:var(--good)}.leg.ko .tp{color:#ff8f86}
+.leg.ok .pick{background:rgba(31,193,107,.3)}.leg.ko .pick{background:rgba(255,91,79,.18);color:#ff8f86;text-decoration:line-through}
+.chev{width:18px;height:18px;color:var(--mut);transition:transform .3s}
+.leg[aria-expanded=true] .chev{transform:rotate(180deg)}
+.legx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.leg[aria-expanded=true]+.legx{grid-template-rows:1fr}
+.legx>div{overflow:hidden}
+.legin{padding:2px 6px 12px 60px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){.legin{padding-left:6px}}
+.legin p{margin:6px 0 0}.legin b{color:var(--ink)}
+.pbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:4px}
+.pbar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--acch));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.mini1x2{display:flex;gap:4px;margin-top:6px}
+.mini1x2 span{min-width:48px;text-align:center;border-radius:6px;background:var(--tile);padding:3px 6px;font:700 15px "Barlow Condensed",sans-serif;color:var(--ink)}
+.mini1x2 span small{display:block;font:500 10px Barlow,sans-serif;color:var(--mut)}
+.mini1x2 span.on{background:var(--acc);color:var(--accink)}.mini1x2 span.on small{color:var(--accink)}
+.stake2{margin:6px 16px 0;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.stake2 .row2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.stake2 .lbl{font-size:13px;color:var(--mut);margin-right:4px}
+@media(max-width:600px){.stake2 .lbl{flex-basis:100%}}
+.schip{min-height:38px;padding:0 12px;border-radius:999px;font:700 15px "Barlow Condensed",sans-serif;transition:transform .15s,background .2s}
+.schip:active{transform:scale(.92)}
+.schip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.stake2 input{width:5.5em;min-height:38px;padding:4px 8px;text-align:center}
+.payout{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.payout span{font-size:13px;color:var(--mut)}
+.payout b{font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--good);font-variant-numeric:tabular-nums}
+.sitenote{margin:12px 16px 0;padding:8px 12px;border-left:3px solid var(--yel);background:rgba(255,201,60,.08);border-radius:4px;font-size:13px}
+.siteload{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:12px 16px 0;min-height:46px;font-size:16px;transition:transform .15s,box-shadow .2s}
+.siteload:hover{box-shadow:0 6px 20px rgba(31,193,107,.35);transform:translateY(-1px)}
+.siteload:active{transform:scale(.97)}
+.siteload svg{transition:transform .3s}.siteload:hover svg{transform:translateX(4px)}
+.sitemeta{margin:10px 16px 0;font-size:12px;color:var(--mut)}
+.sitem{padding:12px 16px 14px}
+.mtoggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:0;padding:4px 2px;min-height:40px;color:var(--mut);font:600 15px Barlow,sans-serif}
+.mtoggle:hover{background:transparent;color:var(--ink)}
+.mtoggle[aria-expanded=true] .chev{transform:rotate(180deg)}
+.mwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.mtoggle[aria-expanded=true]+.mwrap{grid-template-rows:1fr}
+.mwrap>div{overflow:hidden}
+.smrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);border-radius:8px;font-size:14px;animation:fadeUp .4s ease both;animation-delay:calc(var(--d)*45ms + 200ms);transition:background .2s,transform .2s}
+.smrow:hover{background:var(--rowh);transform:translateX(3px)}
+.smrow:last-child{border-bottom:0}
+.smrow.onb{background:rgba(31,193,107,.07);box-shadow:inset 3px 0 0 var(--acc)}
+.smrow .tt{font:800 16px "Barlow Condensed",sans-serif;color:var(--mut)}
+.smrow .tm{font:700 16px/1.2 "Barlow Condensed",sans-serif}
+.smrow .tm small{display:block;font:500 12px Barlow,sans-serif;color:var(--mut)}
+.smrow .rt{display:flex;align-items:center;gap:10px}
+.smrow .sc{font:800 18px "Barlow Condensed",sans-serif;min-width:34px;text-align:right}
+.siteempty{padding:34px 16px;text-align:center;color:var(--mut)}
+.siteempty svg{display:block;margin:0 auto 10px;opacity:.6;animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+.siteempty p{margin:0 auto 14px;max-width:46ch}
+.sitefoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px 14px;border-top:1px dashed #33415a;font-size:13px;color:var(--mut)}
+.sitefoot .rec{display:flex;gap:3px}
+.sitefoot .rec i{width:16px;height:16px;border-radius:4px;display:block}
+.sitefoot .rec i.w{background:#159a52}.sitefoot .rec i.l{background:#d9443a}
+.sitebox.won{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 10px 40px rgba(31,193,107,.25)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall 1.8s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+.lostshake{animation:shake .5s ease .3s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media(max-width:600px){.dayseg button{font-size:14px}.dayseg button .dd{position:absolute;top:7px;right:9px;margin:0}
+  .schip{min-height:36px;padding:0 9px}.stake2 input{width:4.2em;min-height:36px}.oddbig b{font-size:44px}.ring{width:92px;height:92px}}
+.toast{position:fixed;left:50%;bottom:90px;z-index:40;transform:translate(-50%,20px);opacity:0;background:var(--acc);color:var(--accink);font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.sitebox *,.sitebox *::before{animation:none!important;transition:none!important}.confetti{display:none}}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="shGloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
+<header class="appbar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#azi" data-view="azi"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1fc16b"/><rect x="5" y="7" width="22" height="18" rx="2" fill="none" stroke="#03170b" stroke-width="2"/><line x1="16" y1="7" x2="16" y2="25" stroke="#03170b" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="none" stroke="#03170b" stroke-width="2"/></svg><span>Probabilități <em>fotbal</em></span></a>
+    <nav class="nav" aria-label="Pagini">
+      <a href="#azi" data-view="azi" id="navAzi"><span class="l">Meciurile de azi</span><span class="s">Azi</span><span class="count" id="navAziCount"></span></a>
+      <a href="#meci" data-view="meci"><span class="l">Analiză meci</span><span class="s">Analiză</span></a>
+      <a href="#bilet" data-view="bilet"><span class="l">Bilet</span><span class="s">Bilet</span><span class="count" id="navSlipCount">0</span></a>
+      <a href="#info" data-view="info"><span class="l">Cum funcționează</span><span class="s">Info</span></a>
+    </nav>
+  </div>
+  <div class="stick" id="stick" aria-hidden="true"><div class="wrap" id="stickIn"></div></div>
+</header>
+
+<main>
+<!-- ===== Meciurile de azi ===== -->
+<section class="view" id="v-azi" hidden>
+  <div class="wrap top"><div class="hero azihead">
+      <div>
+        <h1 id="aziTitle">Meciurile de azi</h1>
+        <p class="sub">Șansele modelului pentru fiecare meci. Scrie cotele de la Superbet, Betano sau altă casă și vezi pe loc unde merită și unde nu.</p>
+        <div class="aziset"><span>Calcul din ultimele</span><span class="seg" role="group" aria-label="Câte meciuri intră în calcul"><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button><button type="button" data-n="38" title="aproximativ un sezon">38</button></span><span>meciuri</span><span class="small" id="aziN"></span></div>
+      </div>
+    </div>
+    <section class="sitebox" id="siteBox" aria-labelledby="siteTitle"></section>
+    <section class="tixbox" id="tixBox" aria-labelledby="tixTitle"></section>
+    <div class="xibox" id="xiBox"></div>
+    <div class="lgbar" id="aziFilter" role="group" aria-label="Alege liga"></div>
+    <p class="legend">Căsuța mare: cota corectă (fără marja casei) și șansa reală, din media cotelor caselor; unde lipsesc cotele, din model. Dedesubt e cota casei (completată cu media; scrie peste ea cota ta), iar verdictul apare în dreapta.</p>
+    <div id="aziList"></div>
+    <p class="small" id="aziNote" style="margin:18px 0 6px"></p>
+    <p class="small" style="margin:0 0 30px">Șansa reală vine din media cotelor caselor, fără marjă: în testul pe 2.111 meciuri a fost mai precisă decât modelul. „Valoare” apare doar când casa ta dă o cotă cu peste 5% mai mare decât merită șansa reală. Ora e a României.</p>
+  </div>
+</section>
+
+<!-- ===== Analiză meci ===== -->
+<section class="view" id="v-meci" hidden>
+  <div class="wrap top"><div class="hero">
+      <h1>Analiză meci</h1>
+      <p class="sub">Alege competiția și echipele. Șansele se calculează din ultimele meciuri ale fiecărei echipe, ținând cont de adversari și de absenți.</p>
+      <div class="picker" role="group" aria-label="Alege meciul">
+        <div class="cmp"><label for="comp">Competiție</label><select id="comp"></select></div>
+        <div><label for="selH">Gazde</label><select id="selH"></select><input id="othH" class="hide" type="text" placeholder="Numele echipei" aria-label="Numele echipei gazdă" style="margin-top:6px"></div>
+        <div class="sw"><button id="swap" class="ghost" type="button" title="Inversează gazdele cu oaspeții">⇄ Inversează</button></div>
+        <div><label for="selA">Oaspeți</label><select id="selA"></select><input id="othA" class="hide" type="text" placeholder="Numele echipei" aria-label="Numele echipei oaspete" style="margin-top:6px"></div>
+      </div>
+      <div class="opts">
+        <span>Ultimele</span><span class="seg" role="group" aria-label="Câte meciuri intră în calcul"><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button><button type="button" data-n="38" title="aproximativ un sezon">38</button></span><span>meciuri</span>
+        <label><input id="neutral" type="checkbox"> Teren neutru</label>
+        <label><input id="derby" type="checkbox"> Derby / meci tensionat</label>
+        <span class="ref"><label for="ref" style="min-height:0;margin:0">Arbitru, galbene/meci</label><input id="ref" type="number" step="0.1" min="0" inputmode="decimal" placeholder="opțional"></span>
+      </div>
+
+      <div class="board" aria-live="polite">
+        <div class="side"><div class="crest" id="cH"></div><div><div class="tname" id="nH"></div><div class="tsub" id="sH"></div></div></div>
+        <div class="vs"><b id="xgline">–</b>goluri așteptate</div>
+        <div class="side away"><div class="crest" id="cA"></div><div><div class="tname" id="nA"></div><div class="tsub" id="sA"></div></div></div>
+      </div>
+      <div class="bar" id="bigbar" aria-hidden="true"><div class="b1" id="b1"></div><div class="bx" id="bx"></div><div class="b2" id="b2"></div></div>
+      <div class="three">
+        <div><small>Victorie gazde (1)</small><b id="p1"></b><small id="f1"></small></div>
+        <div><small>Egal (X)</small><b id="px"></b><small id="fx"></small></div>
+        <div><small>Victorie oaspeți (2)</small><b id="p2"></b><small id="f2"></small></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <div class="conf" id="conf"></div>
+      <div class="addslip" id="addSlip"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="sec">
+      <div class="sechead"><h2>Pe scurt</h2><p class="lead">Ce spune modelul, în cuvinte simple. „Cotă corectă” = cota fără marja casei.</p></div>
+      <div class="cards needdata" id="insights"></div>
+      <div class="card nodatamsg" id="nodatamsg"></div>
+      <div id="ask"></div>
+    </section>
+
+    <section class="sec needdata">
+      <div class="sechead"><h2>Față în față</h2><p class="lead">Mediile pe meci folosite în calcul. Verde = echipa mai bună la acel capitol. „–” = nu avem statistica.</p></div>
+      <div class="card"><div class="vhead" id="vhead"></div><div class="vsgrid" id="vsgrid"></div><div class="formrow" id="formrow"></div></div>
+    </section>
+
+    <section class="sec needdata">
+      <div class="sechead"><h2>Toate piețele</h2>
+        <div class="tabs" role="tablist" aria-label="Piețe">
+          <button role="tab" type="button" data-tab="goals" aria-selected="true">Goluri</button>
+          <button role="tab" type="button" data-tab="scores" aria-selected="false">Scoruri</button>
+          <button role="tab" type="button" data-tab="corners" aria-selected="false">Cornere</button>
+          <button role="tab" type="button" data-tab="cards" aria-selected="false">Cartonașe</button>
+          <button role="tab" type="button" data-tab="odds" aria-selected="false">Cotele casei</button>
+        </div>
+      </div>
+      <div class="card">
+        <div role="tabpanel" data-panel="goals"><div class="scroll" id="tGoals"></div></div>
+        <div role="tabpanel" data-panel="scores" class="hide"><div id="heat"></div><p class="small" id="top"></p></div>
+        <div role="tabpanel" data-panel="corners" class="hide"><div class="scroll" id="tCorn"></div></div>
+        <div role="tabpanel" data-panel="cards" class="hide"><div class="scroll" id="tCards"></div></div>
+        <div role="tabpanel" data-panel="odds" class="hide">
+          <p class="small" style="margin-top:0">Scrie cotele casei tale. Pagina scoate marja casei. Șansa reală e cea din <b>media cotelor caselor</b> (când o avem pentru meciul ales) sau din cotele tale fără marjă: în testul pe 2.111 meciuri, casele au fost mai precise decât modelul. „Valoare” apare doar când cota ta e cu peste 5% peste ce merită șansa reală.</p>
+          <div class="row">
+            <div><label for="o1">Cota 1</label><input id="o1" type="number" step="0.01" inputmode="decimal"></div>
+            <div><label for="ox">Cota X</label><input id="ox" type="number" step="0.01" inputmode="decimal"></div>
+            <div><label for="o2">Cota 2</label><input id="o2" type="number" step="0.01" inputmode="decimal"></div>
+            <div><label for="oo25">Peste 2.5</label><input id="oo25" type="number" step="0.01" inputmode="decimal"></div>
+            <div><label for="ou25">Sub 2.5</label><input id="ou25" type="number" step="0.01" inputmode="decimal"></div>
+            <div><label for="ogg">GG Da</label><input id="ogg" type="number" step="0.01" inputmode="decimal"></div>
+            <div><label for="ong">GG Nu</label><input id="ong" type="number" step="0.01" inputmode="decimal"></div>
+          </div>
+          <div class="scroll" id="tVal"></div>
+          <div class="btns"><button id="clear" type="button">Golește cotele</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sechead"><h2>Fișele echipelor</h2><p class="lead">De unde vin cifrele: meciurile, primul 11, absenții și valorile pe care le poți corecta de mână.</p></div>
+      <div class="two"><div class="card tcard" id="cardH"></div><div class="card tcard" id="cardA"></div></div>
+      <details><summary>Mediile competiției</summary>
+        <div class="row">
+          <div><label for="lh">Goluri gazde / meci</label><input id="lh" type="number" step="0.01" inputmode="decimal"></div>
+          <div><label for="la">Goluri oaspeți / meci</label><input id="la" type="number" step="0.01" inputmode="decimal"></div>
+          <div><label for="lc">Cornere / meci</label><input id="lc" type="number" step="0.1" inputmode="decimal"></div>
+          <div><label for="lk">Galbene / meci</label><input id="lk" type="number" step="0.1" inputmode="decimal"></div>
+        </div>
+        <p class="small">Estimări orientative, editabile. La schimbarea competiției revin la valorile implicite.</p>
+      </details>
+    </section>
+  </div>
+</section>
+
+<!-- ===== Biletul ===== -->
+<section class="view" id="v-bilet" hidden>
+  <div class="wrap top">
+    <div class="hero"><h1>Biletul tău</h1><p class="sub">Apasă pe orice cotă din „Meciurile de azi” sau din „Analiză meci” și ajunge aici. Vezi cât plătește casa și ce șanse reale are tot biletul să iasă.</p></div>
+    <div class="slipgrid">
+      <div class="card" id="slipList"></div>
+      <aside class="card slipsum" id="slipSum" aria-live="polite"></aside>
+    </div>
+    <section class="card tixhist" id="tixHist" aria-labelledby="histTitle"></section>
+  </div>
+</section>
+
+<!-- ===== Cum funcționează ===== -->
+<section class="view" id="v-info" hidden>
+  <div class="wrap top"><div class="hero"><h1>Cum funcționează</h1><p class="sub">De unde vin cifrele, cum se calculează și ce nu știe modelul.</p></div></div>
+  <div class="wrap">
+    <div class="info sec">
+      <div>
+        <h2>Cum se calculează</h2>
+        <p><b>Ultimele meciuri.</b> Meciul cel mai recent contează cel mai mult; cele mai vechi tot mai puțin. Statisticile fiecărui meci sunt aduse la „teren neutru”, ca avantajul terenului să nu fie numărat de două ori.</p>
+        <p><b>Forța adversarilor.</b> Un 2-0 cu liderul contează mai mult decât un 2-0 cu ultima clasată. Pentru fiecare echipă se calculează un atac și o apărare față de media ligii, ținând cont de cât de tari au fost adversarii. Calculul se repetă pe toate echipele cu date până se stabilizează.</p>
+        <p><b>xG (goluri așteptate)</b> măsoară calitatea ocaziilor. Unde îl avem, atacul = 60% xG + 40% goluri reale; altfel doar golurile.</p>
+        <p><b>Eșantion mic.</b> Cifrele echipei sunt trase spre media competiției, iar totalul de goluri al meciului rămâne aproape de media ligii (se păstrează doar un sfert din abatere).</p>
+        <p><b>Goluri și scoruri.</b> Din atac și apărare rezultă golurile așteptate ale fiecărei echipe. Scorurile 0–10 urmează distribuția Poisson, cu corecția Dixon-Coles pentru scorurile mici. Din grila de scoruri rezultă 1X2, GG și peste/sub.</p>
+        <p><b>Absenți:</b> cheie = 6%, titular = 3%, rezervă = 0; cel mult 20% pe atac și pe apărare. Primul 11 probabil e doar informativ.</p>
+        <p><b>Cornere și cartonașe.</b> Doar când avem statisticile ambelor echipe; altfel pagina scrie „fără date”, nu un procent inventat. Folosesc binomiala negativă (variază mai mult decât golurile).</p>
+        <h3>Testat pe meciuri deja jucate</h3>
+        <p>Setările au fost alese pe 1.387 de meciuri din Premier League, La Liga, Serie A, Bundesliga și Ligue 1 (2025–2026), fiecare prezis doar din meciurile jucate înainte. Când modelul arată 55%, rezultatul s-a întâmplat în ~55% din cazuri. Cel mai precis: 38 de meciuri &gt; 20 &gt; 10.</p>
+        <h3>Ce nu știe modelul</h3>
+        <p>Valoarea lotului, rotațiile, motivația și știrile de ultim moment. Casele de pariuri le știu, de aceea cotele lor sunt de obicei mai precise. Folosește site-ul ca filtru împotriva pariurilor proaste, nu ca ghicitor.</p>
+        <h3>Testul cu cotele caselor (2 decembrie 2026)</h3>
+        <p>Pe 2.111 meciuri din cele 5 ligi mari (2025–2026), cu cotele medii ale caselor de la football-data.co.uk:</p>
+        <p>• <b>Casele au fost mai precise decât modelul</b>, iar orice amestec cu modelul a ieșit mai slab decât casele singure.<br>• Pariurile pe care vechea regulă le marca „valoare” ar fi pierdut <b>36% din miză</b>, deci regula a fost scoasă.<br>• Modelul nu e greșit: când spune 60–75%, iese cam atât (de ex. 1X: 73,5% prezis, 73,5% ieșit). Doar că nu știe mai mult decât casele.</p>
+        <p>De aceea acum șansa reală vine din media caselor, iar „valoare” înseamnă doar că o casă îți dă o cotă mai mare decât media pieței. Modelul rămâne pentru meciurile fără cote și pentru cornere și cartonașe.</p>
+      </div>
+      <div id="howData">
+        <h2>De unde vin datele</h2>
+        <div id="howStatic">
+        <p>Rezultatele vin din football-data.org: ultimele până la 38 de meciuri pentru echipele din Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, Portugalia și Olanda. Primul 11 și absenții se caută pe internet pentru meciurile cerute. Ce nu se găsește rămâne gol; nimic nu e inventat. Echipele cu date au un punct (●) în listă.</p>
+        <p><b>Actualizare automată:</b> în fiecare dimineață, pe la 9:35, Claude actualizează meciurile zilei, cotele medii ale caselor, rezultatele, cornerele, cartonașele și absenții. Apoi caută echipele de start cu aproximativ o oră înainte de fiecare grup de meciuri. Pagina nu poate descărca singură date de pe alte site-uri; pentru altceva, scrie-i lui Claude în chat.</p>
+        <p>Poți lipi și singur date în același format (JSON). Ele rămân doar în acest browser.</p>
+        <label for="imp">Date JSON pe echipă</label>
+        <textarea id="imp" spellcheck="false" placeholder='{"FCSB":{"updated":"2026-12-02","matches":[{"date":"2026-11-30","comp":"SuperLiga","opp":"Rapid","venue":"H","gf":2,"ga":1,"xg":1.85,"xga":0.92,"cf":6,"ca":3,"yc":2}],"injuries":[{"player":"Nume","pos":"ATK","impact":2,"reason":"accidentare","out":true}],"note":"stil de joc"}}'></textarea>
+        <div class="btns"><button id="impBtn" type="button">Încarcă datele lipite</button><button id="impClr" type="button">Șterge datele lipite</button></div>
+        <p class="msg" id="impMsg" role="status"></p>
+        </div>
+        <p id="howApi" class="hide">Datele vin automat din API-Football prin serverul site-ului: ultimele meciuri, statisticile lor și absenții pentru meciul următor. Importanța unui absent nu e dată de API, deci pornește ca „titular” și o poți schimba din fișa echipei.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="slipbar" id="slipBar" hidden><div class="wrap" id="slipBarIn"></div></div>
+<footer><div class="wrap"><span class="age" aria-label="Doar peste 18 ani">18+</span><span>Modelul estimează probabilități din statistici și nu garantează rezultate. Pariază doar cât îți permiți să pierzi.</span></div></footer>
+
+<script src="source.js"></script>
+<script src="culori.js"></script>
+<script src="teams.js"></script>
+<script src="model.js"></script>
+<script src="bilete.js"></script>
+<script>
+{
+const MODE=window.SOURCE==="api"?"api":"static";
+const {COMPS,SEASON}=window.FTeams,FM=window.FModel;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=p=>(p*100).toFixed(1)+"%";
+const pc0=p=>Math.round(p*100)+"%";
+const fair=p=>p>0.001?(1/p).toFixed(2):"–";
+/* Cotele caselor mari sunt de obicei mai precise decât un model făcut doar din rezultate.
+   Testul pe 2.111 meciuri (cote medii, football-data.co.uk) a arătat că orice pondere a modelului înrăutățește rezultatul,
+   așa că verdictul folosește doar casele: media pieței (m.market) dacă o avem, altfel cotele scrise, fără marjă. */
+const MODEL_W=0;
+const f2=v=>v===null||v===undefined||!isFinite(v)?"–":(+v).toFixed(2);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:NaN};
+const nm=n=>n===1?"1 meci":n>=20?n+" de meciuri":n+" meciuri";
+const OD=["o1","ox","o2","oo25","ou25","ogg","ong"];
+const OTHER="__other";
+const KEYS=[["att","Atac: goluri așteptate marcate"],["def","Apărare: goluri așteptate primite"],["cf","Cornere obținute"],["ca","Cornere cedate"],["yc","Galbene"]];
+const POS={ATK:"atacant",MID:"mijlocaș",DEF:"fundaș",GK:"portar"};
+const LV=p=>p>=0.7?[4,"foarte probabil"]:p>=0.55?[3,"probabil"]:p>=0.45?[2,"50/50"]:p>=0.3?[1,"puțin probabil"]:[0,"improbabil"];
+const chip=p=>{const [l,t]=LV(p);return`<span class="pill lv${l}">${t}</span>`};
+
+let S={comp:"liga",H:"Barcelona",A:"Atlético Madrid",othH:"",othA:"",ref:"",neutral:false,derby:false,n:38,odds:{},manual:{},inj:{},injx:{},imported:{},slip:[],stake:"10"};
+try{const s=JSON.parse(localStorage.getItem("fotbal-v2")||"null");if(s&&typeof s==="object")S=Object.assign(S,s)}catch(e){}
+if(![5,10,20,38].includes(S.n))S.n=38;
+const save=()=>{try{localStorage.setItem("fotbal-v2",JSON.stringify(S))}catch(e){}};
+let FILE={};
+const API={teams:{},data:{},inj:{},err:{}};
+
+const comp=()=>COMPS.find(c=>c.id===S.comp)||COMPS[0];
+function teamOf(side){
+  const v=S[side];
+  if(v===OTHER){const n=(S["oth"+side]||"").trim();return{name:n||(side==="H"?"Gazde":"Oaspeți"),custom:true}}
+  if(MODE==="api"&&String(v).startsWith("id:")){const id=String(v).slice(3);const t=(API.teams[comp().api]||[]).find(x=>String(x.id)===id);return{name:t?t.name:"Echipa "+id,apiId:id}}
+  return{name:v||(side==="H"?"Gazde":"Oaspeți")};
+}
+function dataOf(side){
+  const t=teamOf(side);
+  if(MODE==="api"&&t.apiId){const d=API.data[t.apiId];if(d&&API.inj.key===injKey())d.injuries=(API.inj[side==="H"?"home":"away"]||[]);return d||S.imported[t.name]||null}
+  return S.imported[t.name]||FILE[t.name]||null;
+}
+const injKey=()=>S.H+"|"+S.A;
+
+/* scut generic: culorile echipei (culori.js) + inițialele. NU sunt logo-urile cluburilor. */
+function crestOf(name){
+  name=String(name||"?");
+  const w=name.replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(x=>x&&!/^(fc|cf|sc|ac|as|ss|rc|cd|ud|sv|vfb|vfl|tsg|rb|afc|ogc|1)$/i.test(x));
+  const ini=(w.length>1?w[0][0]+w[1][0]:(w[0]||"?").slice(0,2)).toUpperCase();
+  let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%360;
+  const tc=(window.TeamColors||{})[name];
+  const c1=tc?tc[0]:`hsl(${h} 62% 44%)`,c2=tc?tc[1]:`hsl(${(h+150)%360} 55% 88%)`,pat=tc?tc[2]:"psbhd"[h%5];
+  return{ini,c1,c2,pat,bg:`linear-gradient(160deg,${c1},${c2})`};
+}
+let SHID=0;
+function shieldSVG(name){
+  const c=crestOf(name),id="sh"+(++SHID),P="M20 2 37 7v15c0 11-8 18-17 22C11 40 3 33 3 22V7z";
+  const fill={p:`<path d="M20 7 32 10.5v11c0 8-5.6 13.4-12 16.4-6.4-3-12-8.4-12-16.4v-11z" fill="none" stroke="${c.c2}" stroke-width="2"/>`,
+    h:`<rect x="20" y="0" width="20" height="46" fill="${c.c2}"/>`,
+    s:[9,20,31].map(x=>`<rect x="${x-2.8}" y="0" width="5.6" height="46" fill="${c.c2}"/>`).join(""),
+    b:`<rect x="0" y="16" width="40" height="12" fill="${c.c2}"/>`,
+    d:`<path d="M0 34 34 0h10L6 46H0z" fill="${c.c2}"/>`}[c.pat]||"";
+  return`<svg viewBox="0 0 40 46" aria-hidden="true" focusable="false"><defs><clipPath id="${id}"><path d="${P}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="40" height="46" fill="${c.c1}"/>${fill}<rect width="40" height="46" fill="url(#shGloss)"/></g><path d="${P}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/><text x="20" y="28.5" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="14" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width="3" paint-order="stroke">${esc(c.ini)}</text></svg>`;
+}
+function crest(el,name){if(!el)return;el.innerHTML=shieldSVG(name);el.style.background="none";el.setAttribute("aria-hidden","true")}
+const crestHTML=name=>`<span class="crest mini" aria-hidden="true">${shieldSVG(name)}</span>`;
+
+/* ===== alegerea echipei: listă cu căutare și scuturi ===== */
+const fold=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const PICK={};
+function pickSetup(side){
+  const sel=$("sel"+side),wrap=sel.parentNode;wrap.classList.add("tpwrap");
+  sel.classList.add("vh");sel.tabIndex=-1;sel.setAttribute("aria-hidden","true");
+  const lab=wrap.querySelector("label");lab.htmlFor="tpb"+side;lab.id="tpl"+side;
+  const b=document.createElement("button");b.type="button";b.className="tpbtn";b.id="tpb"+side;b.setAttribute("aria-haspopup","listbox");b.setAttribute("aria-expanded","false");
+  sel.after(b);
+  const pop=document.createElement("div");pop.className="tpop";pop.hidden=true;
+  pop.innerHTML=`<div class="tpsearch"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="tpl-${side}" placeholder="Caută echipa…" autocomplete="off" spellcheck="false"></div><ul class="tplist" role="listbox" id="tpl-${side}" aria-labelledby="tpl${side}"></ul>`;
+  b.after(pop);
+  const inp=pop.querySelector("input"),ul=pop.querySelector("ul");
+  PICK[side]={sel,b,pop,inp,ul,act:-1};
+  b.addEventListener("click",()=>pop.hidden?pickOpen(side):pickClose(side));
+  inp.addEventListener("input",()=>pickList(side));
+  inp.addEventListener("keydown",e=>{const P=PICK[side],items=[...P.ul.querySelectorAll("[role=option]")];
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!items.length)return;P.act=(P.act+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;pickAct(side,items)}
+    else if(e.key==="Enter"){e.preventDefault();const it=items[P.act]||items[0];if(it)pickChoose(side,it.dataset.v)}
+    else if(e.key==="Escape"){e.preventDefault();pickClose(side,true)}
+    else if(e.key==="Tab")pickClose(side)});
+  ul.addEventListener("click",e=>{const it=e.target.closest("[role=option]");if(it)pickChoose(side,it.dataset.v)});
+  ul.addEventListener("mousemove",e=>{const it=e.target.closest("[role=option]");if(!it)return;const items=[...ul.querySelectorAll("[role=option]")];const i=items.indexOf(it);if(i!==PICK[side].act){PICK[side].act=i;pickAct(side,items,true)}});
+}
+function pickAct(side,items,noScroll){const P=PICK[side];items.forEach((x,i)=>x.setAttribute("aria-selected",String(i===P.act)));
+  const it=items[P.act];if(it){P.inp.setAttribute("aria-activedescendant",it.id);if(!noScroll)it.scrollIntoView({block:"nearest"})}}
+function pickList(side){const P=PICK[side],q=fold(P.inp.value.trim());let html="",n=0,i=0;const seen=new Set();
+  for(const g of P.sel.children){
+    const opts=g.tagName==="OPTGROUP"?[...g.children]:[g],lab=g.tagName==="OPTGROUP"?g.label:"";
+    const ok=opts.filter(o=>{const t=o.textContent.replace(" ●","");if(q&&!fold(t).includes(q))return false;if(q&&seen.has(o.value))return false;seen.add(o.value);return true});
+    if(!ok.length)continue;
+    if(lab)html+=`<li class="tpg" role="presentation">${esc(lab)}</li>`;
+    html+=ok.map(o=>{const t=o.textContent.replace(" ●",""),other=o.value===OTHER,dat=o.textContent.endsWith("●");
+      return`<li role="option" id="tpo-${side}-${i++}" data-v="${esc(o.value)}" aria-selected="false" class="${o.value===P.sel.value?"cur":""}">${other?`<span class="tpplus" aria-hidden="true">+</span>`:`<span class="crest mini">${shieldSVG(t)}</span>`}<span class="tpn">${esc(t)}</span>${dat?`<span class="tpd" title="are date încărcate">date</span>`:""}${o.value===P.sel.value?`<span class="tpc" aria-hidden="true">✓</span>`:""}</li>`}).join("");n+=ok.length}
+  P.ul.innerHTML=html||`<li class="tpe" role="presentation">Nicio echipă găsită. Alege „Altă echipă…” ca să scrii numele.</li>`;
+  P.act=q&&n?0:-1;const items=[...P.ul.querySelectorAll("[role=option]")];
+  if(P.act<0){const c=items.findIndex(x=>x.classList.contains("cur"));P.act=c;if(c>=0)pickAct(side,items);}else pickAct(side,items);
+}
+function pickOpen(side){for(const s of["H","A"])if(s!==side)pickClose(s);const P=PICK[side];P.pop.hidden=false;P.b.setAttribute("aria-expanded","true");P.inp.value="";pickList(side);
+  requestAnimationFrame(()=>{P.pop.classList.add("on");P.inp.focus()})}
+function pickClose(side,focus){const P=PICK[side];if(!P||P.pop.hidden)return;P.pop.classList.remove("on");P.pop.hidden=true;P.b.setAttribute("aria-expanded","false");if(focus)P.b.focus()}
+function pickChoose(side,v){const P=PICK[side];pickClose(side,true);if(P.sel.value===v)return;P.sel.value=v;P.sel.dispatchEvent(new Event("change"));
+  P.b.classList.remove("pop");void P.b.offsetWidth;P.b.classList.add("pop");if(v===OTHER)setTimeout(()=>$("oth"+side).focus(),50)}
+function syncPicks(){for(const side of["H","A"]){const P=PICK[side];if(!P)continue;const o=P.sel.selectedOptions[0],other=P.sel.value===OTHER;
+  const t=other?teamOf(side).name:(o?o.textContent.replace(" ●",""):"Alege echipa");
+  P.b.innerHTML=`${other?`<span class="tpplus" aria-hidden="true">+</span>`:`<span class="crest mini">${shieldSVG(t)}</span>`}<span class="tpn">${esc(other?"Altă echipă…":t)}</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  P.b.setAttribute("aria-label",`${side==="H"?"Gazde":"Oaspeți"}: ${other?"altă echipă":t}. Schimbă echipa`)}}
+document.addEventListener("pointerdown",e=>{for(const s of["H","A"]){const P=PICK[s];if(P&&!P.pop.hidden&&!P.pop.contains(e.target)&&!P.b.contains(e.target))pickClose(s)}});
+
+function teamOptions(c){
+  if(MODE==="api"&&API.teams[c.api]&&API.teams[c.api].length){
+    const ts=API.teams[c.api].slice().sort((a,b)=>a.name.localeCompare(b.name,"ro"));
+    return `<optgroup label="${esc(c.n)}">${ts.map(t=>`<option value="id:${esc(t.id)}">${esc(t.name)}</option>`).join("")}</optgroup><option value="${OTHER}">Altă echipă…</option>`;
+  }
+  const withData=[...new Set(c.groups.flatMap(([,ts])=>ts))].filter(t=>FILE[t]||S.imported[t]).sort((a,b)=>a.localeCompare(b,"ro"));
+  const top=withData.length?`<optgroup label="Cu date încărcate">${withData.map(t=>`<option value="${esc(t)}">${esc(t)} ●</option>`).join("")}</optgroup>`:"";
+  return top+c.groups.map(([g,ts])=>`<optgroup label="${esc(g)}${withData.length?" (toate)":""}">${ts.slice().sort((a,b)=>a.localeCompare(b,"ro")).map(t=>`<option value="${esc(t)}">${esc(t)}${FILE[t]||S.imported[t]?" ●":""}</option>`).join("")}</optgroup>`).join("")+`<option value="${OTHER}">Altă echipă…</option>`;
+}
+function fillSelects(){
+  const c=comp(),html=teamOptions(c);
+  for(const side of["H","A"]){
+    const sel=$("sel"+side);sel.innerHTML=html;
+    const vals=[...sel.options].map(o=>o.value);
+    if(!vals.includes(S[side])){S[side]=vals[side==="H"?0:Math.min(1,vals.length-1)]}
+    sel.value=S[side];
+    $("oth"+side).classList.toggle("hide",S[side]!==OTHER);$("oth"+side).value=S["oth"+side]||"";
+  }
+}
+function setLeagueInputs(){const c=comp();$("lh").value=c.h;$("la").value=c.a;$("lc").value=c.c;$("lk").value=c.k}
+
+let TODAY=null,TIX=null,SITE=null;
+async function loadStatic(){
+  try{const r=await fetch("data/bilet-site.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.days))SITE=j}}catch(e){}
+  try{const r=await fetch("data/meciuri.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.matches))TODAY=j}}catch(e){}
+  try{const r=await fetch("data/bilete.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.days))TIX=j}}catch(e){}
+  try{const r=await fetch("data/echipe-date.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&typeof j==="object"){FILE=j;RVER++}}}catch(e){}
+}
+async function apiGet(path){const r=await fetch(path);const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||("HTTP "+r.status));return j}
+async function loadApiTeams(){
+  const c=comp();if(API.teams[c.api])return;
+  try{const j=await apiGet(`/api/teams?league=${c.api}&season=${SEASON}`);API.teams[c.api]=j.teams||[]}
+  catch(e){API.teams[c.api]=[]}
+}
+async function loadApiTeam(side){
+  const t=teamOf(side);if(!t.apiId||API.data[t.apiId])return;
+  API.data[t.apiId]={loading:true};renderCard(side);
+  try{const j=await apiGet(`/api/team?id=${encodeURIComponent(t.apiId)}&season=${SEASON}`);API.data[t.apiId]=j.team||null;delete API.err[t.apiId]}
+  catch(e){delete API.data[t.apiId];API.err[t.apiId]=e.message}
+}
+async function loadApiInjuries(){
+  const h=teamOf("H"),a=teamOf("A");if(!h.apiId||!a.apiId||API.inj.key===injKey())return;
+  try{const j=await apiGet(`/api/injuries?home=${h.apiId}&away=${a.apiId}&season=${SEASON}`);API.inj={key:injKey(),home:j.home||[],away:j.away||[],fixture:j.fixture||null}}
+  catch(e){API.inj={key:injKey(),home:[],away:[],error:e.message}}
+}
+async function refreshApi(){
+  if(MODE!=="api")return;
+  await Promise.all([loadApiTeam("H"),loadApiTeam("A")]);await loadApiInjuries();
+  renderCard("H");renderCard("A");render();
+}
+
+function league(){const c=comp();return{lh:num("lh")>0?num("lh"):c.h,la:num("la")>0?num("la"):c.a,c:num("lc")>0?num("lc"):c.c,k:num("lk")>0?num("lk"):c.k}}
+function injuriesOf(side){return injByName(teamOf(side).name,dataOf(side))}
+function injByName(name,d){
+  const t={name},ov=S.inj[t.name]||{};
+  const base=(d&&Array.isArray(d.injuries)?d.injuries:[]).map(j=>{const o=ov[j.player]||{};return Object.assign({},j,o.out!==undefined?{out:o.out}:{},o.impact!==undefined?{impact:o.impact}:{})});
+  return base.concat((S.injx[t.name]||[]).map(j=>Object.assign({},j,{extra:true})));
+}
+/* forța ținând cont de adversari: calculată o dată pe toate echipele cu date (pentru fiecare „ultimele N”) */
+const HOME_LG=["epl","liga","seriea","bund","l1","sl"];let RVER=0,RCACHE={};
+function homeLeague(name){for(const id of HOME_LG){const c=COMPS.find(x=>x.id===id);if(c&&c.groups.some(([,ts])=>ts.includes(name)))return c}return null}
+function ratingsFor(n){
+  const key=n+"|"+RVER;if(RCACHE.key===key)return RCACHE.r;
+  const pool={},all=Object.assign({},FILE,S.imported);
+  for(const [name,d] of Object.entries(all)){if(!d||!Array.isArray(d.matches)||!d.matches.length)continue;const c=homeLeague(name);
+    pool[name]={matches:d.matches,lh:c?c.h:1.5,la:c?c.a:1.2,grp:c?c.id:""}}
+  RCACHE={key,r:FM.rate?FM.rate(pool,{n}):{}};return RCACHE.r;
+}
+function aggOf(side,lg){const d=dataOf(side);if(!d||!Array.isArray(d.matches)||!d.matches.length)return null;
+  const a=FM.aggregate(d,side,{adv:Math.sqrt(lg.lh/lg.la),n:S.n}),t=teamOf(side);
+  if(!t.apiId&&(FILE[t.name]===d||S.imported[t.name]===d)){const r=ratingsFor(S.n)[t.name];if(r)a.rating=r}
+  return a}
+function compute(){
+  const lg=league(),aH=aggOf("H",lg),aA=aggOf("A",lg);
+  const pH=FM.profile(aH,injuriesOf("H"),S.manual[teamOf("H").name],lg),pA=FM.profile(aA,injuriesOf("A"),S.manual[teamOf("A").name],lg);
+  const r=FM.predict(pH,pA,{lh:lg.lh,la:lg.la,neutral:$("neutral").checked,derby:$("derby").checked,ref:$("ref").value});
+  return Object.assign(r,{lg,aH,aA,pH,pA});
+}
+
+function safeUrl(u){try{const x=new URL(String(u));return/^https?:$/.test(x.protocol)?x.href:null}catch(e){return null}}
+function renderCard(side){
+  const el=$("card"+side),t=teamOf(side),d=dataOf(side),lg=league(),agg=aggOf(side,lg),label=side==="H"?"gazde":"oaspeți";
+  const man=S.manual[t.name]||{};
+  let h=`<h3><span class="crest mini" data-crest="1"></span>${esc(t.name)} <span class="small" style="font:500 14px Barlow,sans-serif">${label}</span></h3>`;
+  if(d&&d.loading){el.innerHTML=h+`<p class="small">Se încarcă ultimele meciuri…</p>`;crest(el.querySelector("[data-crest]"),t.name);return}
+  if(agg){
+    const srcs=(Array.isArray(d.source)?d.source:d.source?[d.source]:[]).map(safeUrl).filter(Boolean);
+    const all=Array.isArray(d.matches)?d.matches.length:0;
+    h+=`<p class="small">${nm(agg.n)} în calcul${all<S.n?` (sunt încărcate doar ${all})`:""}${d.updated?" · actualizat "+esc(d.updated):""}${agg.hasXg?"":" · fără xG (se folosesc golurile)"}</p>`;
+    if(srcs.length)h+=`<p class="small src">Surse: ${srcs.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./,""))}</a>`).join(", ")}</p>`;
+  }else{
+    const err=MODE==="api"&&t.apiId&&API.err[t.apiId];
+    h+=`<div class="warn"><p><b>Nu există date pentru ${esc(t.name)}.</b></p><p class="small">${err?"API-ul a răspuns: "+esc(err)+". ":""}Se folosesc mediile competiției sau valorile pe care le scrii mai jos.</p>${err?`<button class="sm" type="button" data-retry="${side}">Reîncearcă</button>`:""}</div>`;
+  }
+  const dv=k=>agg&&agg[k]!==null?agg[k]:null, lgv={att:(lg.lh+lg.la)/2,def:(lg.lh+lg.la)/2,cf:lg.c/2,ca:lg.c/2,yc:lg.k/2};
+  h+=`<div class="scroll"><table><thead><tr><th>Pe meci</th><th>${agg?"Din meciuri":"Media ligii"}</th><th>Manual</th><th>Folosit</th></tr></thead><tbody>${KEYS.map(([k,n])=>`<tr><td style="white-space:normal">${n}</td><td class="num">${f2(agg?dv(k):lgv[k])}</td><td><input type="number" step="0.01" min="0" inputmode="decimal" data-man="${side}" data-k="${k}" value="${man[k]!==undefined?esc(man[k]):""}" placeholder="${f2(dv(k)??lgv[k])}" aria-label="${n}, valoare manuală"></td><td class="num" id="u${side}${k}"></td></tr>`).join("")}</tbody></table></div>`;
+  h+=`<p class="small">„Folosit” = valoarea din calcul, după corecția spre media ligii. Scrie în coloana „Manual” ca să o înlocuiești.</p><div class="btns"><button class="sm" type="button" data-clrman="${side}">Golește valorile manuale</button></div>`;
+  const lu=d&&d.lineup;
+  if(lu&&Array.isArray(lu.players)&&lu.players.length){
+    h+=`<h4>Primul 11 ${lu.confirmed?"oficial":"probabil"}</h4><p class="small">${esc(lu.match||"")}${lu.date?" · "+esc(lu.date):""}${lu.formation?" · "+esc(lu.formation):""}${lu.confirmed?"":" · <b>neoficial</b>, din presă; echipele oficiale apar cu ~1 oră înainte de meci"}</p>`;
+    h+=`<ol class="xi">${lu.players.map(([pos,n])=>`<li><span class="pos">${esc(POS[pos]||pos)}</span> ${esc(n)}</li>`).join("")}</ol>`;
+    if(lu.note)h+=`<p class="small">${esc(lu.note)}</p>`;
+    const src=(lu.source||[]).map(safeUrl).filter(Boolean);
+    if(src.length)h+=`<p class="small">Surse: ${src.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(", ")}</p>`;
+  }
+  const inj=injuriesOf(side);
+  h+=`<h4>Absenți</h4>`;
+  if(MODE==="api"&&API.inj.error&&API.inj.key===injKey())h+=`<p class="small">Absenții nu s-au încărcat din API (${esc(API.inj.error)}).</p>`;
+  h+=inj.length?inj.map((j,i)=>{const out=j.out!==false;return`<div class="inj${out?"":" off"}"><input type="checkbox" ${out?"checked":""} data-injout="${side}" data-i="${i}" aria-label="${esc(j.player)} absent"><div class="who">${esc(j.player)} <small>${esc(POS[j.pos]||j.pos||"")}${j.reason?" · "+esc(j.reason):""}${j.extra?` · adăugat de tine <button class="sm" type="button" data-injdel="${side}" data-i="${i}" style="min-height:28px;padding:0 6px">șterge</button>`:""}</small></div><select data-injimp="${side}" data-i="${i}" aria-label="Importanța lui ${esc(j.player)}"><option value="2"${+j.impact===2?" selected":""}>cheie</option><option value="1"${j.impact===undefined||j.impact===null||+j.impact===1?" selected":""}>titular</option><option value="0"${+j.impact===0?" selected":""}>rezervă</option></select></div>`}).join(""):`<p class="small">${d&&!d.loading?"Niciun absent raportat.":"Fără informații despre accidentări."}</p>`;
+  h+=`<p class="small">Bifat = jucătorul lipsește. Debifează dacă joacă totuși.</p><div class="addinj"><input type="text" placeholder="Jucător absent" aria-label="Nume jucător absent" data-newp="${side}"><select data-newpos="${side}" aria-label="Post"><option value="ATK">atacant</option><option value="MID">mijlocaș</option><option value="DEF">fundaș</option><option value="GK">portar</option></select><select data-newimp="${side}" aria-label="Importanță"><option value="2">cheie</option><option value="1" selected>titular</option><option value="0">rezervă</option></select><button class="sm" type="button" data-injadd="${side}">Adaugă</button></div>`;
+  if(d&&d.note)h+=`<p class="small" style="margin-top:12px"><b>Note:</b> ${esc(d.note)}</p>`;
+  if(agg&&agg.matches.length){
+    h+=`<details><summary>Meciurile din calcul (${agg.matches.length})</summary><div class="scroll"><table><thead><tr><th>Data</th><th>Adversar</th><th>Teren</th><th>Scor</th><th>xG</th><th>Cornere</th><th>Galbene</th></tr></thead><tbody>${agg.matches.map(m=>`<tr><td>${esc(m.date||"")}<br><span class="small">${esc(m.comp||"")}</span></td><td style="text-align:left">${esc(m.opp||"")}</td><td>${m.venue==="H"?"acasă":m.venue==="A"?"deplasare":"neutru"}</td><td class="num">${esc(m.gf??"–")}-${esc(m.ga??"–")}</td><td class="num">${f2(m.xg)}-${f2(m.xga)}</td><td class="num">${esc(m.cf??"–")}-${esc(m.ca??"–")}</td><td class="num">${esc(m.yc??"–")}</td></tr>`).join("")}</tbody></table></div><p class="small">Cifrele sunt „echipa-adversar”; la galbene doar ale echipei.</p></details>`;
+  }
+  el.innerHTML=h;crest(el.querySelector("[data-crest]"),t.name);
+}
+function updateUsed(r){for(const side of["H","A"]){const p=side==="H"?r.pH:r.pA;for(const [k] of KEYS){const c=$("u"+side+k);if(c)c.innerHTML=`<b>${f2(p[k])}</b> <span class="small">${p.src[k]}</span>`}}}
+
+function table(head,rows){return `<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="num"':''}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
+const pm=p=>`${pct(p)}<div class="meter"><i style="width:${(p*100).toFixed(1)}%"></i></div>`;
+const ou=(L,p)=>[L,`${pct(p)} · <span class="small">${fair(p)}</span><div class="meter"><i style="width:${(p*100).toFixed(1)}%"></i></div>`,`${pct(1-p)} · <span class="small">${fair(1-p)}</span>`];
+function shortOf(r){const o=[];for(const [a,n] of [[r.aH,teamOf("H").name],[r.aA,teamOf("A").name]])if(a&&a.n<S.n)o.push(`${n}: doar ${a.n} din ${S.n}`);return o}
+const realC=r=>["cf","ca"].every(k=>r.pH.src[k]!=="ligă"&&r.pA.src[k]!=="ligă");
+const realK=r=>(r.pH.src.yc!=="ligă"&&r.pA.src.yc!=="ligă")||parseFloat($("ref").value)>0;
+const noStat=(what,r)=>{const miss=[[r.pH,teamOf("H").name],[r.pA,teamOf("A").name]].filter(([p])=>what==="c"?(p.src.cf==="ligă"||p.src.ca==="ligă"):p.src.yc==="ligă").map(([,n])=>esc(n));
+  return `Nu avem ${what==="c"?"cornerele":"cartonașele"} pe meci pentru ${miss.join(" și ")}, așa că nu dăm un procent (ar fi doar media ligii, aceeași pentru orice meci).${what==="k"?" Poți scrie sus media de galbene a arbitrului.":""}`};
+function confidence(r){
+  if(!r.aH&&!r.aA)return"Fără date: doar mediile ligii";
+  if(!r.aH||!r.aA)return"Valori scrise de mână pentru "+(!r.aH?teamOf("H").name:"")+(!r.aH&&!r.aA?" și ":"")+(!r.aA?teamOf("A").name:"");
+  const n=Math.min(r.aH.n,r.aA.n);
+  return n>=15?"Încredere bună ("+nm(n)+")":n>=8?"Încredere medie ("+nm(n)+")":"Încredere scăzută: doar "+nm(n);
+}
+function askBox(){
+  const h=teamOf("H"),a=teamOf("A"),missing=[["H",h],["A",a]].filter(([s])=>{const d=dataOf(s);return!(d&&Array.isArray(d.matches)&&d.matches.length)});
+  if(!missing.length||(MODE==="api"&&missing.every(([s,t])=>t.apiId))){$("ask").innerHTML="";return}
+  const txt=`Caută datele pentru ${h.name} – ${a.name} (${comp().n}): ultimele ${S.n} meciuri ale fiecărei echipe (scor, xG, cornere, galbene), accidentările și stilul de joc, apoi încarcă-le în site.`;
+  $("ask").innerHTML=`<div class="ask"><b>Lipsesc datele pentru ${missing.map(([,t])=>esc(t.name)).join(" și ")}.</b> Până atunci, calculul folosește mediile competiției. Ca să le încarci, scrie-i lui Claude în chat:<q>${esc(txt)}</q><button class="sm" type="button" id="copyAsk">Copiază mesajul</button> <span class="small" id="copyMsg" role="status"></span></div>`;
+  $("copyAsk").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Copiat."}catch(e){$("copyMsg").textContent="Copierea nu e permisă aici; selectează textul de mai sus."}};
+}
+function verdictText(r,nH,nA){
+  const o=[[r.p1,nH],[r.px,null],[r.p2,nA]].sort((a,b)=>b[0]-a[0]);const [p,who]=o[0];const ofTen=x=>Math.round(x*10);
+  let s;
+  if(!who)s=`Meci foarte echilibrat: <b>egalul</b> e cel mai probabil rezultat (${pc0(r.px)}).`;
+  else if(p>=0.6)s=`<b>${esc(who)}</b> e favorită clară: câștigă cam ${ofTen(p)} din 10 meciuri ca acesta.`;
+  else if(p>=0.45)s=`<b>${esc(who)}</b> e favorită (${pc0(p)}), dar nu sigură: în ${ofTen(1-p)} din 10 meciuri nu câștigă.`;
+  else s=`Meci deschis: <b>${esc(who)}</b> are un mic avantaj (${pc0(p)}), iar egalul are ${pc0(r.px)}.`;
+  const g=r.lamH+r.lamA;
+  s+=` Se așteaptă ${g>=3.2?"multe goluri":g>=2.4?"un meci cu goluri":"puține goluri"} (în medie ${g.toFixed(1)}).`;
+  return s;
+}
+function hasData(side,a){if(a)return true;const m=S.manual[teamOf(side).name]||{};return isFinite(parseFloat(m.att))&&isFinite(parseFloat(m.def))}
+function render(){
+  const r=compute(),nH=teamOf("H").name,nA=teamOf("A").name;
+  updateUsed(r);askBox();
+  const miss=[[hasData("H",r.aH),nH],[hasData("A",r.aA),nA]].filter(x=>!x[0]).map(x=>x[1]);
+  document.body.classList.toggle("nodata",miss.length>0);
+  if(miss.length){
+    $("nH").textContent=nH;$("nA").textContent=nA;crest($("cH"),nH);crest($("cA"),nA);
+    $("sH").textContent=r.aH?nm(r.aH.n):"fără date";$("sA").textContent=r.aA?nm(r.aA.n):"fără date";
+    $("xgline").textContent="?";
+    ["b1","bx","b2"].forEach(id=>{$(id).style.width="33.34%";$(id).textContent="?"});
+    ["p1","px","p2"].forEach(id=>$(id).textContent="–");["f1","fx","f2"].forEach(id=>$(id).textContent="");
+    const who=miss.map(esc).join(" și ");
+    $("verdict").innerHTML=`<b>Nu calculez acest meci: lipsesc datele pentru ${who}.</b> Fără ele, orice procent ar fi doar media ligii, același pentru toate meciurile.`;
+    $("conf").innerHTML=`<span class="pill">Fără date</span><span class="pill">${esc(comp().n)}</span>`;$("addSlip").innerHTML="";
+    $("nodatamsg").innerHTML=`<h3>De ce nu apar procente</h3><p>Probabilitățile se calculează din meciurile fiecărei echipe. Pentru ${who} nu sunt încă încărcate, așa că pagina nu afișează un rezultat fals.</p><p>Ce poți face: cere-i lui Claude datele (mesajul de mai jos), alege o echipă marcată cu ● în listă sau scrie singur în fișa echipei, la „Manual”, golurile marcate și primite pe meci (atac și apărare).</p>`;
+    return;
+  }
+  $("nH").textContent=nH;$("nA").textContent=nA;crest($("cH"),nH);crest($("cA"),nA);
+  const sub=(a,inj)=>(a?nm(a.n):"fără date")+(inj.count?` · ${inj.count} ${inj.count===1?"absent":"absenți"}`:"");
+  $("sH").textContent=sub(r.aH,r.factors.injH);$("sA").textContent=sub(r.aA,r.factors.injA);
+  $("xgline").textContent=r.lamH.toFixed(1)+" – "+r.lamA.toFixed(1);
+  [["b1",r.p1],["bx",r.px],["b2",r.p2]].forEach(([id,p])=>{$(id).style.width=(p*100)+"%";$(id).textContent=p>0.09?pc0(p):""});
+  $("p1").textContent=pct(r.p1);$("px").textContent=pct(r.px);$("p2").textContent=pct(r.p2);
+  $("f1").textContent="cotă corectă "+fair(r.p1);$("fx").textContent="cotă corectă "+fair(r.px);$("f2").textContent="cotă corectă "+fair(r.p2);
+  $("verdict").innerHTML=verdictText(r,nH,nA);
+  $("conf").innerHTML=`<span class="pill">${esc(confidence(r))}</span>${shortOf(r).map(x=>`<span class="pill">${esc(x)} meciuri încărcate</span>`).join("")}${(r.aH&&!r.aH.hasXg)||(r.aA&&!r.aA.hasXg)?'<span class="pill">calcul din goluri (fără xG)</span>':""}<span class="pill">${esc(comp().n)}</span>${$("neutral").checked?'<span class="pill">teren neutru</span>':""}${$("derby").checked?'<span class="pill">derby</span>':""}`;
+  renderAddSlip(r);
+  const all=[];for(let i=0;i<11;i++)for(let j=0;j<11;j++)all.push([i,j,r.M[i][j]]);all.sort((a,b)=>b[2]-a[2]);
+  const best=[["1",r.p1,nH],["X",r.px,"egal"],["2",r.p2,nA]].sort((a,b)=>b[1]-a[1])[0];
+  const dc=best[0]==="1"?["1X",r.p1+r.px,`${nH} nu pierde`]:best[0]==="2"?["X2",r.px+r.p2,`${nA} nu pierde`]:["12",r.p1+r.p2,"nu se termină egal"];
+  const ins=[
+    ["Rezultat final",best[1],best[0]==="X"?"Egal":esc(best[2]),`Cel mai probabil rezultat (${pct(best[1])}). Dublă șansă ${dc[0]}, adică ${esc(dc[2])}: ${pct(dc[1])}.`],
+    ["Peste 2.5 goluri",r.over[2.5],pct(r.over[2.5]),`Adică 3 goluri sau mai multe. Peste 1.5: ${pct(r.over[1.5])} · peste 3.5: ${pct(r.over[3.5])}.`],
+    ["Ambele marchează (GG)",r.gg,pct(r.gg),`${esc(nH)} marchează: ${pct(r.hO[0.5])} · ${esc(nA)} marchează: ${pct(r.aO[0.5])}.`],
+    ["Scor exact",null,`${all[0][0]}-${all[0][1]}`,`Cel mai probabil (${pct(all[0][2])}), apoi ${all.slice(1,4).map(s=>s[0]+"-"+s[1]).join(", ")}. Scorul exact e mereu greu de ghicit.`]
+  ];
+  if(r.cT&&!realC(r))ins.push(["Cornere",null,`<small>fără date</small>`,noStat("c",r)]);
+  else if(r.cT){const L=Object.keys(r.cornersOver).map(Number).sort((a,b)=>Math.abs(a-r.cT)-Math.abs(b-r.cT))[0];ins.push(["Cornere",null,`${r.cT.toFixed(1)} <small>în medie</small>`,`${esc(nH)} ${r.cH.toFixed(1)}, ${esc(nA)} ${r.cA.toFixed(1)}. Peste ${L}: ${pct(r.cornersOver[L])}.`])}
+  if(r.kT&&!realK(r))ins.push(["Cartonașe galbene",null,`<small>fără date</small>`,noStat("k",r)]);
+  else if(r.kT){const L=Object.keys(r.cardsOver).map(Number).sort((a,b)=>Math.abs(a-r.kT)-Math.abs(b-r.kT))[0];ins.push(["Cartonașe galbene",null,`${r.kT.toFixed(1)} <small>în medie</small>`,`Peste ${L}: ${pct(r.cardsOver[L])}.${$("ref").value?"":" Scrie sus media arbitrului pentru un calcul mai bun."}`])}
+  $("insights").style.setProperty("--cols",ins.length===4?4:3);
+  $("stickIn").innerHTML=`<span class="t">${esc(nH)} – ${esc(nA)}</span><span>1 <b>${pc0(r.p1)}</b></span><span>X <b>${pc0(r.px)}</b></span><span>2 <b>${pc0(r.p2)}</b></span>`;
+  $("insights").innerHTML=ins.map(([t,p,big,txt])=>`<div class="card ins"><h3>${t}${p!==null?chip(p):""}</h3><div class="big num">${big}</div><p>${txt}</p></div>`).join("");
+  $("vhead").innerHTML=`<span><span class="crest mini" id="vcH"></span>${esc(nH)}</span><span>${esc(nA)}<span class="crest mini" id="vcA"></span></span>`;crest($("vcH"),nH);crest($("vcA"),nA);
+  const ppg=a=>a&&a.ppg20!==null?a.ppg20:null;
+  const sv=(p,k)=>p.src[k]==="ligă"?null:p[k];
+  const gl=(r.aH&&r.aH.hasXg)&&(r.aA&&r.aA.hasXg)?"Goluri așteptate":"Goluri";
+  const rows=[[gl+" marcate","atac",r.pH.att,r.pA.att,1],[gl+" primite","mai puțin = mai bine",r.pH.def,r.pA.def,-1],["Cornere obținute","",sv(r.pH,"cf"),sv(r.pA,"cf"),1],["Cornere cedate","mai puțin = mai bine",sv(r.pH,"ca"),sv(r.pA,"ca"),-1],["Galbene","",sv(r.pH,"yc"),sv(r.pA,"yc"),0],["Puncte pe meci","forma",ppg(r.aH),ppg(r.aA),1]];
+  $("vsgrid").innerHTML=rows.map(([n,s,h,a,dir])=>{const ok=h!==null&&a!==null&&h!==undefined&&a!==undefined,mx=ok?Math.max(h,a,0.01):1;
+    const wH=ok&&dir!==0&&(dir>0?h>a:h<a),wA=ok&&dir!==0&&(dir>0?a>h:a<h);
+    return`<div class="vrow"><div class="v${wH?" win":""}">${h==null?"–":f2(h)}</div><div class="hb l"><i style="width:${ok?(h/mx*100).toFixed(0):0}%"></i></div><div class="lab">${n}${s?`<small>${s}</small>`:""}</div><div class="hb r"><i style="width:${ok?(a/mx*100).toFixed(0):0}%"></i></div><div class="v r${wA?" win":""}">${a==null?"–":f2(a)}</div></div>`}).join("");
+  const fm=a=>a&&a.form?`<div class="form">${[...a.form].slice(0,10).map(c=>`<span class="f${c}" title="${c==="V"?"victorie":c==="E"?"egal":"înfrângere"}">${c}</span>`).join("")}</div>`:`<p class="small">Fără rezultate</p>`;
+  $("formrow").innerHTML=`<div><b>Forma ${esc(nH)}</b><br><span class="small">ultimele 10, cel mai recent primul</span>${fm(r.aH)}</div><div><b>Forma ${esc(nA)}</b><br><span class="small">ultimele 10, cel mai recent primul</span>${fm(r.aA)}</div>`;
+  const gr=[["GG Da",r.gg],["GG Nu",1-r.gg]];
+  for(const L of[0.5,1.5,2.5,3.5,4.5])gr.push(["Peste "+L,r.over[L]],["Sub "+L,1-r.over[L]]);
+  gr.push(["Dublă șansă 1X",r.p1+r.px],["Dublă șansă X2",r.px+r.p2],["Dublă șansă 12",r.p1+r.p2],
+   [esc(nH)+" marchează",r.hO[0.5]],[esc(nA)+" marchează",r.aO[0.5]],[esc(nH)+" peste 1.5",r.hO[1.5]],[esc(nA)+" peste 1.5",r.aO[1.5]]);
+  $("tGoals").innerHTML=table(["Piață","Probabilitate","Cotă corectă",""],gr.map(([n,p])=>[n,pm(p),fair(p),chip(p)]));
+  let mx=0;for(let i=0;i<6;i++)for(let j=0;j<6;j++)mx=Math.max(mx,r.M[i][j]);
+  let h=`<p class="small" style="margin-top:0">Rânduri: goluri ${esc(nH)} · coloane: goluri ${esc(nA)} · în procente</p><div class="heat"><div class="h"></div>`;for(let j=0;j<6;j++)h+=`<div class="h">${j}</div>`;
+  for(let i=0;i<6;i++){h+=`<div class="h">${i}</div>`;for(let j=0;j<6;j++){const v=r.M[i][j],a=v/mx;
+   h+=`<div class="num" title="${i}-${j}: ${pct(v)}" style="background:rgba(31,193,107,${(0.06+a*0.9).toFixed(2)});color:${a>0.45?'#03170b':'inherit'}">${(v*100).toFixed(1)}</div>`}}
+  $("heat").innerHTML=h+"</div>";
+  $("top").textContent="Cele mai probabile: "+all.slice(0,5).map(s=>s[0]+"-"+s[1]+" ("+pct(s[2])+")").join(", ");
+  if(r.cT&&!realC(r))$("tCorn").innerHTML=`<p class="small" style="margin:0">${noStat("c",r)}</p>`;
+  else if(r.cT){const rows=[["Așteptat","total "+r.cT.toFixed(1),esc(nH)+" "+r.cH.toFixed(1)+" · "+esc(nA)+" "+r.cA.toFixed(1)]];
+   for(const L in r.cornersOver)rows.push(ou(L,r.cornersOver[L]));
+   $("tCorn").innerHTML=table(["Prag","Peste · cotă","Sub · cotă"],rows)}else $("tCorn").innerHTML='<p class="small">Lipsesc datele de cornere.</p>';
+  if(r.kT&&!realK(r))$("tCards").innerHTML=`<p class="small" style="margin:0">${noStat("k",r)}</p>`;
+  else if(r.kT){const rows=[["Așteptat","total "+r.kT.toFixed(1),""]];
+   for(const L in r.cardsOver)rows.push(ou(L,r.cardsOver[L]));
+   $("tCards").innerHTML=table(["Prag","Peste · cotă","Sub · cotă"],rows)}else $("tCards").innerHTML='<p class="small">Lipsesc datele de cartonașe.</p>';
+  const groups=[[["1",r.p1,"o1"],["X",r.px,"ox"],["2",r.p2,"o2"]],[["Peste 2.5",r.over[2.5],"oo25"],["Sub 2.5",1-r.over[2.5],"ou25"]],[["GG Da",r.gg,"ogg"],["GG Nu",1-r.gg,"ong"]]];
+  const vr=[];let any=false;const mm=TODAY&&TODAY.matches.find(y=>y.home===teamOf("H").name&&y.away===teamOf("A").name),MKEY={"1":"1","X":"X","2":"2","Peste 2.5":"o25","Sub 2.5":"u25","GG Da":"gg","GG Nu":"ng"};
+  for(const gp of groups){const od=gp.map(x=>num(x[2]));const ok=od.every(o=>o>1);const s=ok?od.reduce((a,o)=>a+1/o,0):0;
+   gp.forEach(([n,p],k)=>{const o=od[k],ref=mm&&mm.market&&mm.market.p?mm.market.p[MKEY[n]]:null;if(!(o>1)){vr.push([n,pct(p),"–","–",ref>0?pct(ref):"–","–","–"]);return}any=true;
+    const fb=ok?(1/o)/s:1/o,pc=ref>0?ref:MODEL_W*p+(1-MODEL_W)*fb,edge=pc*o-1;
+    vr.push([n,pct(p),o.toFixed(2),pct(fb)+(ok?` <span class="small">(marjă ${((s-1)*100).toFixed(1)}%)</span>`:""),pct(pc),(edge>=0?"+":"")+(edge*100).toFixed(1)+"%",
+     edge>0.05?'<span class="val">valoare</span>':'<span class="neg">fără valoare</span>'])})}
+  $("tVal").innerHTML=table(["Pariu","Model","Cotă casă","Șansa după casă","Șansa reală","Avantaj","Verdict"],vr)+(any?"":'<p class="small">Completează cotele de mai sus.</p>');
+}
+function saveInputs(){S.ref=$("ref").value;S.neutral=$("neutral").checked;S.derby=$("derby").checked;OD.forEach(i=>S.odds[i]=$(i).value);save()}
+function full(){syncPicks();renderCard("H");renderCard("A");render();renderAzi();save()}
+/* ===== Meciurile de azi ===== */
+const roDay=d=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Bucharest"}).format(d);
+const roTime=d=>new Intl.DateTimeFormat("ro-RO",{timeZone:"Europe/Bucharest",hour:"2-digit",minute:"2-digit"}).format(d);
+const roDate=s=>new Intl.DateTimeFormat("ro-RO",{timeZone:"Europe/Bucharest",day:"numeric",month:"long"}).format(new Date(s+"T12:00:00Z"));
+function teamData(name){return S.imported[name]||FILE[name]||null}
+function computeFor(cid,home,away){
+  const c=COMPS.find(x=>x.id===cid);if(!c)return null;
+  const lg={lh:c.h,la:c.a,c:c.c,k:c.k},opt={adv:Math.sqrt(lg.lh/lg.la),n:S.n},R=ratingsFor(S.n);
+  const one=(name,venue)=>{const d=teamData(name);if(!d||!Array.isArray(d.matches)||!d.matches.length)return null;const a=FM.aggregate(d,venue,opt);if(R[name])a.rating=R[name];return a};
+  const aH=one(home,"H"),aA=one(away,"A");if(!aH||!aA)return null;
+  const pH=FM.profile(aH,injByName(home,teamData(home)),S.manual[home],lg),pA=FM.profile(aA,injByName(away,teamData(away)),S.manual[away],lg);
+  return Object.assign(FM.predict(pH,pA,{lh:lg.lh,la:lg.la}),{aH,aA});
+}
+/* verdict pentru un set de cote 1/X/2: aceeași regulă ca în tab-ul „Cotele casei” */
+function verdict1x2(p,od,ref){
+  const ok=od.every(o=>o>1),s=ok?od.reduce((a,o)=>a+1/o,0):0,res=[];
+  od.forEach((o,k)=>{if(!(o>1))return;const fb=ok?(1/o)/s:1/o,pc=ref?ref[k]:MODEL_W*p[k]+(1-MODEL_W)*fb;res.push({k,o,fb,pc,edge:pc*o-1})});
+  return{res,margin:ok?s-1:null};
+}
+const LBL=["1","X","2"];
+const aziShow=(st,p,j)=>{const o=parseFloat(st[["o1","ox","o2"][j]]);return o>1?o.toFixed(2):p?"≈"+fair(p[j]):"–"}; // pe buton: cota casei (media sau a ta); altfel cota corectă
+const aziDay=m=>{const d=roDay(new Date(m.utc));return d===roDay(new Date())?"azi":d===roDay(new Date(Date.now()+864e5))?"mâine":new Intl.DateTimeFormat("ro-RO",{timeZone:"Europe/Bucharest",weekday:"long"}).format(new Date(m.utc))};
+const hasAzi=()=>MODE==="static"&&!!TODAY&&TODAY.matches.length>0;
+function aziKey(m){return (TODAY&&TODAY.day)+"|"+m.home+"|"+m.away}
+const xiTime=m=>roTime(new Date(Date.parse(m.utc)-3600000));
+function xiList(side,name){if(!side||!Array.isArray(side.players))return"";
+  return`<div><b>${esc(name)}</b>${side.formation?` <span class="small">${esc(side.formation)}</span>`:""}<ol>${side.players.map(([pos,n])=>`<li><span class="pos">${esc(POS[pos]||pos)}</span>${esc(n)}</li>`).join("")}</ol></div>`}
+function xiDetails(m){const L=m.lineups;if(!L)return"";
+  const src=(L.sources||[]).map(safeUrl).filter(Boolean);
+  return`<details class="xi2"><summary>Vezi primul 11 ${L.status==="probabil"?"probabil":"oficial"}</summary><div class="xi2g">${xiList(L.home,m.home)}${xiList(L.away,m.away)}</div>${L.note?`<p class="small" style="margin:0 0 4px">${esc(L.note)}</p>`:""}${src.length?`<p class="small" style="margin:0">Surse: ${src.map((u,k)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${k+1}</a>`).join(", ")}${L.at?" · găsite la "+roTime(new Date(L.at)):""}</p>`:""}</details>`}
+function renderXiBox(){
+  const ms=TODAY.matches,ok=ms.filter(m=>m.lineups&&m.lineups.status!=="probabil"),now=Date.now();
+  const next=(TODAY.lineupChecks||[]).map(x=>Date.parse(x)).filter(t=>t>now).sort((a,b)=>a-b);
+  const pend=ms.filter(m=>!(m.lineups&&m.lineups.status!=="probabil")&&Date.parse(m.utc)>now);
+  let p=`Anunțate: <b>${ok.length} din ${ms.length}</b> meciuri. Echipele oficiale apar de obicei cu o oră înainte de fluier.`;
+  if(pend.length)p+=next.length?` Claude verifică din nou la ${next.map(t=>roTime(new Date(t))).join(", ")} și le pune aici; pagina se actualizează singură sau la reîncărcare.`:` Cere-i lui Claude în chat să verifice echipele când se apropie meciul.`;
+  if(TODAY.lineupChecked)p+=` Ultima verificare: ${roTime(new Date(TODAY.lineupChecked))}.`;
+  $("xiBox").innerHTML=`<h2>Echipele de start</h2><p>${p}</p><div class="xichips">${ms.map(m=>{const on=m.lineups&&m.lineups.status!=="probabil";
+    return`<span class="xs${on?" ok":""}">${esc(m.home)} – ${esc(m.away)}: ${on?"oficiale":Date.parse(m.utc)<now?"început":"~"+xiTime(m)}</span>`}).join("")}</div>`;
+}
+const FLAG={epl:"en",facup:"en",liga:"es",cdr:"es",seriea:"it",cit:"it",bund:"de",dfb:"de",l1:"fr",cdf:"fr",sl:"ro",cro:"ro",ucl:"eu",uel:"eu",uecl:"eu"};
+const flagHTML=c=>`<span class="flag fl-${FLAG[c]||"eu"}" aria-hidden="true"></span>`;
+const aziOdds=m=>S.todayOdds[aziKey(m)]||(m.hint?{o1:m.hint.o1||"",ox:m.hint.ox||"",o2:m.hint.o2||""}:{});
+function aziCalc(m){
+  const r=computeFor(m.comp,m.home,m.away),key=aziKey(m),st=aziOdds(m);
+  const od=[st.o1,st.ox,st.o2].map(v=>parseFloat(v)),notes=[];
+  let vd="",hot=-1,mks="";
+  const pm=r?[r.p1,r.px,r.p2]:null,mk=m.market&&m.market.p?[m.market.p["1"],m.market.p["X"],m.market.p["2"]]:null,p=mk||pm;
+  if(!r){vd=`<span class="tag no">Fără date</span><div>Lipsesc meciurile uneia dintre echipe; nu calculez.</div>`}
+  else{
+    const lam=mk&&m.market.lam?m.market.lam:[r.lamH,r.lamA],pk=k=>mk&&m.market.p[k]>0?m.market.p[k]:MK[k].p(r);
+    mks=`<div class="mks"><span class="mk">Goluri așteptate <b>${lam[0].toFixed(1)}–${lam[1].toFixed(1)}</b></span>${["o25","u25","gg","ng"].map(k=>pickBtn(`mk`,m,k,`${MK[k].t} <b>${pc0(pk(k))}</b>`,`data-pick="${TODAY.matches.indexOf(m)}"`)).join("")}${mk?`<span class="mk">Modelul: <b>${pm.map((q,j)=>LBL[j]+" "+pc0(q)).join(" · ")}</b></span>`:""}</div>`;
+    const v=verdict1x2(pm,od,mk);
+    if(!v.res.length)vd=`<span class="tag wait">Scrie cotele casei</span><div>ca să vezi dacă merită</div>`;
+    else{const best=v.res.slice().sort((x,y)=>y.edge-x.edge)[0];
+      if(best.edge>0.05)hot=best.k;
+      vd=(best.edge>0.05?`<span class="tag good">Valoare: ${LBL[best.k]} la ${best.o.toFixed(2)} (+${(best.edge*100).toFixed(0)}%)</span>`:`<span class="tag no">Fără valoare</span>`)+
+        `<div>Casa: ${v.res.map(x=>`${LBL[x.k]} ${pc0(x.fb)}`).join(" · ")}${v.margin!==null?` · marjă ${(v.margin*100).toFixed(1)}%`:""}</div>`;
+      const big=v.res.filter(x=>Math.abs(pm[x.k]-(mk?mk[x.k]:x.fb))>=0.10);
+      if(big.length)notes.push(`<b>Atenție:</b> modelul diferă cu peste 10 puncte de case la ${big.map(x=>LBL[x.k]).join(", ")}; în teste, casele au avut de obicei dreptate.`);
+      if(v.margin===null)notes.push("Scrie toate cele 3 cote ca să se scoată marja casei.");}
+    for(const [n,a] of [[m.home,r.aH],[m.away,r.aA]])if(a.n<S.n)notes.push(`${esc(n)}: doar ${a.n} meciuri încărcate.`);
+  }
+  if(m.hint&&m.hint.note&&!S.todayOdds[key])notes.unshift(esc(m.hint.note));
+  return{r,p,st,vd,hot,mks,notes};
+}
+function aziUpdate(i){
+  const m=TODAY.matches[i],c=aziCalc(m),row=$("azv"+i);if(!row)return;
+  row.innerHTML=c.vd;$("azn"+i).innerHTML=c.notes.join(" ");
+  row.closest(".fx").querySelectorAll(".ob").forEach((el,j)=>{el.classList.toggle("hot",c.hot===j);const b=el.querySelector("b");if(b&&c.p)b.textContent=aziShow(c.st,c.p,j)});
+}
+function aziRow(i,m){
+  const {p,st,vd,hot,mks,notes}=aziCalc(m);
+  const started=Date.parse(m.utc)<=Date.now();
+  const odds=["o1","ox","o2"].map((k,j)=>`<div class="oc">${p?pickBtn(`ob${hot===j?" hot":""}`,m,LBL[j],`<span class="ol">${LBL[j]}</span><b>${aziShow(st,p,j)}</b><small>${pc0(p[j])}</small><i style="width:${(p[j]*100).toFixed(1)}%"></i>`,`data-pick="${i}" title="Șansa reală ${pct(p[j])}${m.market?" (media caselor)":" (model)"}. Apasă ca să pui pe bilet."`):`<div class="ob"><span class="ol">${LBL[j]}</span><b>–</b><small>fără date</small></div>`}<input class="oi" id="az${i}${k}" type="number" step="0.01" min="1" inputmode="decimal" placeholder="casa" aria-label="Cota casei pentru ${LBL[j]}, ${esc(m.home)} – ${esc(m.away)}" data-az="${i}" data-k="${k}" value="${esc(st[k]??"")}"></div>`).join("");
+  return `<div class="fx"><div class="fx-time"><b>${roTime(new Date(m.utc))}</b><small${started?' class="on"':""}>${started?"a început":aziDay(m)}</small></div>
+    <div class="fx-teams"><div>${crestHTML(m.home)}${esc(m.home)}</div><div>${crestHTML(m.away)}${esc(m.away)}</div><div class="xist">${m.lineups&&m.lineups.status!=="probabil"?'<span class="ok">Echipe oficiale anunțate</span>':"Echipele: ~"+xiTime(m)}</div></div>
+    <div class="fx-odds">${odds}</div>
+    <div class="fx-more"><button type="button" data-fxmore aria-expanded="false" title="Verdict, cotele casei tale și alte piețe" aria-label="Detalii pentru ${esc(m.home)} – ${esc(m.away)}">${mks?"+4":"+"}</button></div>
+    <div class="fx-verdict" id="azv${i}">${vd}</div>
+    <div class="fx-go"><button class="go" type="button" data-azgo="${i}">Analizează</button></div>
+    <div class="fx-note">${mks}${xiDetails(m)}<span id="azn${i}">${notes.join(" ")}</span></div></div>`;
+}
+/* ===== Biletul (bilet combinat) ===== */
+const MK={"1":{t:"1",d:(h,a)=>`câștigă ${h}`,p:r=>r.p1},"X":{t:"X",d:()=>"egal",p:r=>r.px},"2":{t:"2",d:(h,a)=>`câștigă ${a}`,p:r=>r.p2},
+  o25:{t:"Peste 2.5",d:()=>"3 sau mai multe goluri",p:r=>r.over[2.5]},u25:{t:"Sub 2.5",d:()=>"cel mult 2 goluri",p:r=>1-r.over[2.5]},
+  gg:{t:"GG",d:()=>"marchează ambele",p:r=>r.gg},ng:{t:"NG",d:()=>"cel puțin una nu marchează",p:r=>1-r.gg},
+  "1X":{t:"1X",d:(h,a)=>`${h} nu pierde`,p:r=>r.p1+r.px},"X2":{t:"X2",d:(h,a)=>`${a} nu pierde`,p:r=>r.px+r.p2},"12":{t:"12",d:()=>"nu se termină egal",p:r=>r.p1+r.p2},
+  o15:{t:"Peste 1.5",d:()=>"cel puțin 2 goluri",p:r=>r.over[1.5]},u15:{t:"Sub 1.5",d:()=>"cel mult 1 gol",p:r=>1-r.over[1.5]},
+  o35:{t:"Peste 3.5",d:()=>"4 sau mai multe goluri",p:r=>r.over[3.5]},u35:{t:"Sub 3.5",d:()=>"cel mult 3 goluri",p:r=>1-r.over[3.5]}};
+const ODK={"1":"o1","X":"ox","2":"o2",o25:"oo25",u25:"ou25",gg:"ogg",ng:"ong"};
+const ADDK=["1","X","2","1X","X2","o25","u25","gg","ng"];
+const SETS=[["1","X","2"],["o25","u25"],["gg","ng"],["o15","u15"],["o35","u35"],["1X"],["X2"],["12"]];
+const ASSUMED_M=0.06; // marja presupusă când nu știm toate cotele pieței
+const slipList=()=>Array.isArray(S.slip)?S.slip:(S.slip=[]);
+const onSlip=(home,away,mk)=>slipList().some(x=>x.home===home&&x.away===away&&x.mk===mk);
+function pickBtn(cls,m,mk,inner,attrs){const on=onSlip(m.home,m.away,mk);
+  return`<button type="button" class="${cls}${on?" sel":""}" data-mk="${mk}" aria-pressed="${on}" ${attrs}>${inner}</button>`}
+function renderAddSlip(r){const H=teamOf("H"),A=teamOf("A");
+  $("addSlip").innerHTML=H.custom||A.custom?"":`<span>Pune pe bilet:</span>`+ADDK.map(k=>pickBtn("mk",{home:H.name,away:A.name},k,`${MK[k].t} <b>${pc0(MK[k].p(r))}</b>`,`data-pick="meci"`)).join("")}
+const dayM=x=>[TODAY,...((window.FP&&FP.days)||[])].filter(Boolean).flatMap(d=>d.matches).find(y=>y.home===x.home&&y.away===x.away); // azi, mâine, poimâine
+function slipSetOdds(x){ // toate cotele pieței, dacă le știm, ca să scoatem marja exact
+  const set=SETS.find(g=>g.includes(x.mk));let src=null;if(!set||set.length<2)return null;
+  if(x.src==="azi"&&TODAY&&set[0]==="1"){const m=dayM(x);if(m){const st=aziOdds(m);src={"1":st.o1,"X":st.ox,"2":st.o2}}}
+  else if(x.src==="meci"&&teamOf("H").name===x.home&&teamOf("A").name===x.away&&set.every(k=>ODK[k])){src={};for(const k of set)src[k]=S.odds[ODK[k]]}
+  if(!src)return null;const v=set.map(k=>parseFloat(src[k]));return v.every(o=>o>1)?{v,i:set.indexOf(x.mk)}:null}
+function slipMarket(x){const m=dayM(x);return m&&m.market&&m.market.p&&m.market.p[x.mk]>0?m.market.p[x.mk]:null}
+function slipP(x){
+  let pm=x.pm;if(x.src==="azi"){const r=computeFor(x.comp,x.home,x.away);if(r)pm=MK[x.mk].p(r)}
+  const pk=slipMarket(x);if(pk)pm=pm>0?pm:pk;
+  if(!(pm>0))return null;
+  const o=parseFloat(x.odd);let fb=null,exact=false;
+  if(o>1){const st=slipSetOdds(x);
+    if(st&&Math.abs(st.v[st.i]-o)<1e-9){fb=(1/o)/st.v.reduce((a,b)=>a+1/b,0);exact=true}else fb=(1/o)/(1+ASSUMED_M)}
+  return{pm,pc:pk?pk:fb===null?pm:MODEL_W*pm+(1-MODEL_W)*fb,o:o>1?o:null,exact:exact||!!pk};
+}
+function slipCalc(){const L=slipList(),ps=L.map(slipP);
+  const ok=ps.every(Boolean),allOdds=ok&&ps.every(q=>q.o);
+  let cum=1;const cums=ps.map(q=>q?(cum*=q.pc):null);
+  return{L,ps,ok,allOdds,pT:ok?ps.reduce((a,q)=>a*q.pc,1):null,pM:ok?ps.reduce((a,q)=>a*q.pm,1):null,O:allOdds?ps.reduce((a,q)=>a*q.o,1):null,cums,
+    guessed:ps.some(q=>q&&q.o&&!q.exact)}}
+const oneIn=p=>p>=0.5?`cam ${Math.round(p*10)} din 10 bilete ca ăsta ies`:`iese cam 1 bilet din ${Math.round(1/p)}`;
+function slipToggle(sel){const L=slipList(),i=L.findIndex(x=>x.home===sel.home&&x.away===sel.away);
+  if(i>=0&&L[i].mk===sel.mk)L.splice(i,1);else if(i>=0)L[i]=sel;else L.push(sel);
+  save();slipMarks();slipBar();if(document.body.dataset.view==="bilet")renderSlip()}
+function slipMarks(){document.querySelectorAll("[data-pick]").forEach(b=>{let h,a;
+  if(b.dataset.pick==="meci"){h=teamOf("H").name;a=teamOf("A").name}else{const m=TODAY&&TODAY.matches[+b.dataset.pick];if(!m)return;h=m.home;a=m.away}
+  const on=onSlip(h,a,b.dataset.mk);b.classList.toggle("sel",on);b.setAttribute("aria-pressed",String(on))})}
+function slipBar(){const L=slipList(),n=L.length,c=n?slipCalc():null;
+  $("navSlipCount").textContent=n;
+  const showBar=n>0&&document.body.dataset.view!=="bilet";$("slipBar").hidden=!showBar;document.body.classList.toggle("hasslip",showBar);
+  if(!showBar)return;
+  $("slipBarIn").innerHTML=`<span class="n">${n}</span><div class="sum"><span>Cota totală <b>${c.O?c.O.toFixed(2):"–"}</b></span><span>Șansa reală <b>${c.pT!==null?pct(c.pT):"–"}</b></span></div><a class="go" href="#bilet">Vezi biletul</a>`}
+function slipSummary(){const c=slipCalc(),stake=parseFloat(S.stake);
+  if(!c.L.length){$("slipSum").innerHTML=`<h2>Rezumat</h2><p class="small">Aici apar cota totală, câștigul posibil și șansa reală, după ce pui meciuri pe bilet.</p>`;return}
+  let vd="";
+  if(!c.ok)vd=`<span class="tag wait">Lipsesc date</span><p>Pentru un meci de pe bilet nu am date, așa că nu pot calcula șansa biletului.</p>`;
+  else if(!c.allOdds)vd=`<span class="tag wait">Scrie cotele casei</span><p>Scrie cota fiecărui meci de pe bilet ca să vezi cât plătește casa și dacă merită.</p>`;
+  else{const ev=c.pT*c.O-1;
+    vd=ev>0.05?`<span class="tag good">Ar avea valoare (+${(ev*100).toFixed(0)}%)</span><p>Rar la bilete. Verifică încă o dată cotele și absenții înainte să pariezi.</p>`
+      :`<span class="tag no">Fără valoare</span><p>Din 100 lei puși pe bilete ca ăsta, primești înapoi în medie cam <b>${Math.max(0,Math.round(c.pT*c.O*100))} lei</b>.</p>`}
+  const win=c.O&&stake>0?(stake*c.O).toFixed(2)+" lei":"–";
+  $("slipSum").innerHTML=`<h2>Rezumat</h2>
+    <div><label for="stake">Miza (lei)</label><input id="stake" type="number" min="0" step="1" inputmode="decimal" value="${esc(S.stake??"")}"></div>
+    <dl class="kv"><div><dt>Cota totală</dt><dd class="gold">${c.O?c.O.toFixed(2):"–"}</dd></div><div><dt>Câștig posibil</dt><dd id="slipWin">${win}</dd></div>
+    <div><dt>Șansa reală să iasă</dt><dd class="grn">${c.pT!==null?pct(c.pT):"–"}<small>${c.pT?oneIn(c.pT):""}</small></dd></div>
+    <div><dt>Doar după model</dt><dd>${c.pM!==null?pct(c.pM):"–"}<small>fără cotele casei</small></dd></div></dl>
+    ${vd}
+    <p class="small">Șansa reală vine din media cotelor caselor (fără marjă) sau, unde n-o avem, din cotele scrise de tine; fără cote, din model. Meciurile diferite sunt luate ca independente.${c.guessed?" Unde nu știu toate cotele pieței, am presupus o marjă a casei de 6%.":""} Fiecare meci în plus înmulțește și marja casei.</p>
+    <div class="btns"><button type="button" id="slipClear">Golește biletul</button></div>`}
+function renderSlip(){renderHist();const L=slipList(),c=slipCalc();
+  if(!L.length){
+    const fav=hasAzi()?TODAY.matches.filter(m=>Date.parse(m.utc)>Date.now()&&computeFor(m.comp,m.home,m.away)).length:0;
+    $("slipList").innerHTML=`<div class="empty"><h2>Biletul e gol</h2><p>Apasă pe o cotă (1, X, 2, Peste 2.5, GG…) din „Meciurile de azi” sau din „Analiză meci”. Meciul apare aici, iar în dreapta vezi cât plătește biletul și ce șanse are.</p>
+      <div class="btns"><a class="chip" href="#azi">Mergi la meciurile de azi</a>${fav>=3?`<button type="button" class="go" id="slipEx">Exemplu: 3 favorite de azi</button>`:""}</div></div>`;
+    slipSummary();return}
+  $("slipList").innerHTML=`<h2>Pe bilet: ${L.length===1?"1 meci":L.length+" meciuri"}</h2><div class="slh"><span>Pariu</span><span>Meci</span><span>Cota casei</span><span>Șansa</span><span>Șansa biletului până aici</span><span></span></div>`+
+    L.map((x,i)=>{const q=c.ps[i],cu=c.cums[i];const c0=COMPS.find(y=>y.id===x.comp);
+      return`<div class="sl${q?"":" bad"}"><span class="pk">${esc(MK[x.mk].t)}</span>
+        <div class="who"><b>${esc(x.home)} – ${esc(x.away)}</b><small>${esc(MK[x.mk].d(x.home,x.away))} · ${esc(c0?c0.n:x.comp)}${x.utc?" · "+roTime(new Date(x.utc)):""}${x.day&&x.day!==roDay(new Date())?" · "+roDate(x.day):""}</small></div>
+        <div class="odd"><input type="number" step="0.01" min="1" inputmode="decimal" placeholder="cota" aria-label="Cota casei pentru ${esc(MK[x.mk].t)}, ${esc(x.home)} – ${esc(x.away)}" data-slipodd="${i}" value="${esc(x.odd||"")}"></div>
+        <span class="ch" id="slch${i}">${q?pc0(q.pc):"fără date"}</span>
+        <div class="cum" id="slcu${i}">${cu!==null?`${pct(cu)}<div class="meter"><i style="width:${(cu*100).toFixed(1)}%"></i></div>`:""}</div>
+        <div class="x"><button type="button" data-slipdel="${i}" aria-label="Scoate de pe bilet">×</button></div></div>`}).join("");
+  slipSummary()}
+function slipNumbers(){const c=slipCalc();c.ps.forEach((q,i)=>{const a=$("slch"+i),b=$("slcu"+i);if(a)a.textContent=q?pc0(q.pc):"fără date";
+  if(b)b.innerHTML=c.cums[i]!==null?`${pct(c.cums[i])}<div class="meter"><i style="width:${(c.cums[i]*100).toFixed(1)}%"></i></div>`:""});
+  const f=document.activeElement&&document.activeElement.id==="stake";slipSummary();if(f){const e=$("stake");e.focus();const v=e.value;e.value="";e.value=v}slipBar()}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-pick],[data-slipdel],#slipClear,#slipEx");if(!t)return;
+  if(t.id==="slipClear"){S.slip=[];save();renderSlip();slipMarks();slipBar();return}
+  if(t.id==="slipEx"){const ms=TODAY.matches.filter(m=>Date.parse(m.utc)>Date.now()).map(m=>({m,r:computeFor(m.comp,m.home,m.away)})).filter(x=>x.r)
+      .map(x=>({...x,k:x.r.p1>=x.r.p2?"1":"2"})).sort((a,b)=>Math.max(b.r.p1,b.r.p2)-Math.max(a.r.p1,a.r.p2)).slice(0,3);
+    S.slip=ms.map(({m,k})=>{const st=aziOdds(m);return{src:"azi",comp:m.comp,home:m.home,away:m.away,mk:k,utc:m.utc,day:TODAY.day,odd:(k==="1"?st.o1:st.o2)||""}});
+    save();renderSlip();slipMarks();slipBar();return}
+  if(t.dataset.slipdel!==undefined){slipList().splice(+t.dataset.slipdel,1);save();renderSlip();slipMarks();slipBar();return}
+  const mk=t.dataset.mk;let sel;
+  if(t.dataset.pick==="meci"){const r=compute();sel={src:"meci",comp:S.comp,home:teamOf("H").name,away:teamOf("A").name,mk,pm:MK[mk].p(r),odd:S.odds[ODK[mk]]||"",day:roDay(new Date())}}
+  else{const m=TODAY.matches[+t.dataset.pick];const st=aziOdds(m);sel={src:"azi",comp:m.comp,home:m.home,away:m.away,mk,utc:m.utc,day:TODAY.day,odd:({"1":st.o1,"X":st.ox,"2":st.o2})[mk]||""}}
+  slipToggle(sel)});
+document.addEventListener("input",e=>{const t=e.target;
+  if(t.id==="stake"){S.stake=t.value;save();const c=slipCalc(),st=parseFloat(t.value);$("slipWin").textContent=c.O&&st>0?(st*c.O).toFixed(2)+" lei":"–";return}
+  if(t.dataset&&t.dataset.slipodd!==undefined){const x=slipList()[+t.dataset.slipodd];if(!x)return;x.odd=t.value;save();slipNumbers();return}
+  if(t.dataset&&t.dataset.az!==undefined){const m=TODAY.matches[+t.dataset.az],mk={o1:"1",ox:"X",o2:"2"}[t.dataset.k];
+    const x=slipList().find(y=>y.home===m.home&&y.away===m.away&&y.mk===mk);if(x){x.odd=t.value;save();slipBar()}}
+});
+/* ===== Biletele zilei (alese de model, cu istoric) ===== */
+const ST={"în joc":["joc","În joc"],"câștigat":["win","Câștigat"],"pierdut":["lost","Pierdut"],"lipsă":["joc","Lipsă"]};
+const legMk=l=>MK[l.mk]||{t:l.mk,d:()=>""};
+function tixShown(){const off=TIX&&TIX.days&&TIX.days[0]||null,loc=S.tixLocal&&TODAY&&S.tixLocal.day===TODAY.day?S.tixLocal:null;return{d:loc||off,local:!!loc,off}}
+let tixMsg="";
+function renderTix(){const box=$("tixBox");if(!box)return;
+  const {d,local,off}=tixShown();
+  if(!d&&!hasAzi()){box.innerHTML="";return}
+  const isToday=d?d.day===roDay(new Date()):false,canGen=hasAzi()&&typeof TicketGen!=="undefined";
+  const btns=canGen?`<div class="tixbtns"><button type="button" class="chip" data-tixgen="refresh" title="Ia datele cele mai noi și reface biletele din meciurile care n-au început">↻ Reîmprospătează</button><button type="button" class="chip" data-tixgen="alt" title="Alte bilete, fără selecțiile de pe cele de acum">Altă variantă</button>${local&&off?`<button type="button" class="chip" data-tixgen="off">Arată biletele oficiale</button>`:""}</div>`:"";
+  const msg=tixMsg?`<p class="tixmsg" role="status">${esc(tixMsg)}</p>`:"";
+  if(!d){box.innerHTML=`<div class="tixhead"><h2 id="tixTitle">Biletele zilei</h2><p>Încă nu sunt bilete pentru azi.</p>${btns}${msg}</div>`;return}
+  const head=local?`<p>Refăcute de tine la ${roTime(new Date(d.created))}, din meciurile care încep peste cel puțin 15 minute${d.alt?", fără selecțiile de pe biletele de dinainte (de aceea șansele pot fi puțin mai mici)":""}. Aceleași reguli: selecții cu șansă de peste 55%, cât mai puține pe bilet. Varianta ta rămâne doar în acest browser; în <a href="#bilet">istoric</a> intră biletele oficiale${off&&off.day===d.day?` de la ${roTime(new Date(off.created))}`:""}.</p>`
+    :`<p>Alese automat la ${roTime(new Date(d.created))}, după probabilități: selecții cu șansă de peste 55%, cât mai puține pe bilet. Acestea intră în istoric și nu se mai schimbă; cu butoanele de mai jos îți faci o variantă a ta.</p>${d.note?`<p class="tixfix">${esc(d.note)}</p>`:""}`;
+  box.innerHTML=`<div class="tixhead"><h2 id="tixTitle">Biletele zilei${local?" · varianta ta":isToday?"":", "+roDate(d.day)}</h2>${head}${btns}${msg}</div>
+  <div class="tixgrid">${d.tickets.map((t,ti)=>{const st=ST[t.status]||ST["în joc"];
+    if(!t.legs.length)return`<article class="tix empty-t"><header><h3>${esc(t.name)}</h3><span class="st joc">Lipsă</span></header><p>${esc(t.note||"Nu s-a găsit o combinație potrivită.")}</p></article>`;
+    const allReal=t.legs.every(l=>l.real),mkt=t.legs.every(l=>l.src==="case");
+    return`<article class="tix${local?" mine":""}"><header><h3>${esc(t.name)}</h3><span class="st ${st[0]}">${st[1]}</span></header>
+      <div class="tfig"><div><small>${allReal?"Cota medie la case":"Cota la case (aprox.)"}</small><b class="o">${allReal?"":"~"}${t.est.toFixed(2)}</b></div><div><small>${mkt?"Șansa reală (din cotele caselor)":"Șansa (parțial după model)"}</small><b class="c">${pct(t.p)}</b></div></div>
+      <ol class="tlegs">${t.legs.map(l=>{const k=legMk(l);return`<li class="${l.res==="câștigat"?"ok":l.res==="pierdut"?"ko":""}"><span class="tt">${roTime(new Date(l.utc))}</span>
+        <span class="tm">${esc(l.home)} – ${esc(l.away)}<small><b>${esc(k.t)}</b> · ${esc(k.d(l.home,l.away))}</small></span>
+        <span class="tp">${l.res?(l.res==="câștigat"?"✓ ":"✗ ")+esc(l.score||""):pc0(l.p)}<small>${l.res?l.res:(l.real?"":"~")+l.est.toFixed(2)}</small></span></li>`}).join("")}</ol>
+      <footer><button type="button" class="go" data-tix="${ti}">Încarcă pe biletul meu</button></footer></article>`}).join("")}</div>
+  <p class="tixnote">Șansa vine din media cotelor caselor de pariuri, fără marja lor (în testul pe 2.111 meciuri, casele au fost mai precise decât modelul). Cota fără „~” e media reală a caselor; cu „~” e estimată (pentru GG și sub/peste 1.5 sau 3.5 nu avem media, așa că scădem ~6% marjă din cota corectă). La casa ta cota poate fi puțin diferită. ${local?"Varianta ta nu intră în istoric.":`Biletele oficiale intră automat în <a href="#bilet">istoric</a>, unde vezi câte au ieșit.`}${(d.skipped||[]).length?" Meciuri lăsate deoparte: "+d.skipped.map(esc).join("; ")+".":""}</p>`}
+function renderHist(){const box=$("tixHist");if(!box)return;
+  if(!TIX||!TIX.days||!TIX.days.length){box.innerHTML=`<h2 id="histTitle">Istoricul biletelor zilei</h2><p class="small">Încă nu există bilete în istoric.</p>`;return}
+  const all=TIX.days.flatMap(d=>d.tickets.filter(t=>t.legs.length)),done=all.filter(t=>t.status==="câștigat"||t.status==="pierdut"),won=done.filter(t=>t.status==="câștigat");
+  const exp=done.reduce((a,t)=>a+t.p,0),profit=done.reduce((a,t)=>a+(t.status==="câștigat"?10*t.est-10:-10),0);
+  box.innerHTML=`<h2 id="histTitle">Istoricul biletelor zilei</h2>
+    <p class="small" style="margin:0">Fiecare bilet rămâne aici așa cum a fost publicat, cu rezultatul lui. Așa vezi cinstit dacă alegerile nimeresc.</p>
+    <dl class="hstats"><div><dt>Bilete verificate</dt><dd>${done.length}<small>${all.length-done.length} în joc</small></dd></div>
+      <div><dt>Câștigate</dt><dd>${won.length}<small>${done.length?pc0(won.length/done.length)+" din cele verificate":"–"}</small></dd></div>
+      <div><dt>Așteptate după șanse</dt><dd>${done.length?exp.toFixed(1):"–"}<small>câte ar fi trebuit să iasă</small></dd></div>
+      <div><dt>10 lei pe fiecare bilet</dt><dd style="color:${profit>=0?"var(--good)":"#ff8f86"}">${done.length?(profit>=0?"+":"")+profit.toFixed(0)+" lei":"–"}<small>la cotele estimate</small></dd></div></dl>
+    ${TIX.days.map(d=>`<div class="hday"><h3>${roDate(d.day)}</h3>${d.tickets.filter(t=>t.legs.length).map(t=>{const st=ST[t.status]||ST["în joc"];
+      return`<div class="hrow"><b>${esc(t.name.replace("Biletul de ",""))}</b><span class="hl">${t.legs.map(l=>`<span>${esc(l.home)}–${esc(l.away)} ${esc(legMk(l).t)}${l.res?(l.res==="câștigat"?" ✓":" ✗"):""}</span>`).join(" · ")}</span><span class="n">~${t.est.toFixed(2)}</span><span class="n">${pc0(t.p)}</span><span><span class="st ${st[0]}">${st[1]}</span></span></div>`}).join("")}</div>`).join("")}`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tix]");if(!b)return;
+  const d=tixShown().d,t=d&&d.tickets[+b.dataset.tix];if(!t)return;
+    S.slip=t.legs.map(l=>({src:"azi",comp:l.comp,home:l.home,away:l.away,mk:l.mk,utc:l.utc,day:d.day,odd:l.real&&l.est>1?l.est.toFixed(2):""}));save();slipMarks();
+  if(location.hash!=="#bilet")location.hash="bilet";else show("bilet")});
+const tixSig=ts=>ts.map(t=>t.legs.map(l=>l.home+"|"+l.away+"|"+l.mk).sort().join(",")).join(" / ");
+async function tixGen(kind){
+  if(kind==="off"){S.tixLocal=null;tixMsg="Ai revenit la biletele oficiale.";save();renderTix();return}
+  document.querySelectorAll("[data-tixgen]").forEach(b=>b.disabled=true);
+  const prev=tixShown().d;
+  if(kind==="refresh"){ // datele cele mai noi publicate (echipe de start, cote, bilete oficiale)
+    try{const r=await fetch("data/meciuri.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.matches))TODAY=j}}catch(e){}
+    try{const r=await fetch("data/bilete.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.days))TIX=j}}catch(e){}}
+  const off=TIX&&TIX.days&&TIX.days[0]&&TIX.days[0].day===TODAY.day?TIX.days[0]:null;
+  const excl=kind==="alt"?[...new Set([...(S.tixLocal&&S.tixLocal.day===TODAY.day&&S.tixLocal.excl||[]),...(prev&&prev.day===TODAY.day?prev.tickets.flatMap(t=>t.legs.map(TicketGen.key)):[])])]:[];
+  const res=TicketGen.build(TODAY.matches,m=>computeFor(m.comp,m.home,m.away),{startMin:15,excl});
+  const got=res.tickets.filter(t=>t.legs.length).length;
+  if(!got){tixMsg=kind==="alt"?"Nu mai găsesc alte bilete cu șanse de peste 55% pe fiecare meci din meciurile rămase.":"Nu se mai pot face bilete: aproape toate meciurile de azi au început sau încep în mai puțin de 15 minute.";
+    if(kind==="alt"&&S.tixLocal)S.tixLocal.excl=excl;}
+  else if(kind==="refresh"&&off&&tixSig(res.tickets)===tixSig(off.tickets)){S.tixLocal=null;tixMsg="Biletele oficiale sunt încă la zi: aceleași selecții ar fi alese și acum.";}
+  else if(prev&&prev.day===TODAY.day&&tixSig(res.tickets)===tixSig(prev.tickets)){tixMsg="Nimic nou: din datele de acum ies aceleași bilete.";}
+  else{S.tixLocal={day:TODAY.day,created:new Date().toISOString(),alt:kind==="alt",excl,skipped:res.skipped,tickets:res.tickets};
+    tixMsg=kind==="alt"?`Gata: variantă nouă cu ${got} bilet${got===1?"":"e"}.`:"Gata: biletele au fost refăcute cu datele de acum.";}
+  save();renderAzi();
+  clearTimeout(tixGen.t);tixGen.t=setTimeout(()=>{tixMsg="";const m=document.querySelector(".tixmsg");if(m)m.remove()},9000);
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tixgen]");if(!b||b.disabled)return;tixGen(b.dataset.tixgen)});
+/* ===== Biletul site-ului: unul pe zi, cota 2–4, cu tab-uri Ieri / Azi / Mâine / Poimâine ===== */
+const dayAdd=(d,n)=>new Date(Date.parse(d+"T12:00:00Z")+n*86400000).toISOString().slice(0,10);
+const roWk=s=>new Intl.DateTimeFormat("ro-RO",{timeZone:"Europe/Bucharest",weekday:"short",day:"numeric",month:"short"}).format(new Date(s+"T12:00:00Z"));
+const SDAYS=[[-1,"Ieri"],[0,"Azi"],[1,"Mâine"],[2,"Poimâine"]];
+let siteTab=1,siteMOpen=window.matchMedia("(min-width:861px)").matches,siteTimer=null,siteShell=false;
+const RM=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CHEV=`<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const siteDays=()=>{const today=roDay(new Date());return SDAYS.map(([n,l])=>({n,l,day:dayAdd(today,n)}))};
+const siteDay=day=>SITE&&SITE.days.find(x=>x.day===day&&x.ticket);
+const dayState=d=>!d?"none":d.ticket.status==="câștigat"?"win":d.ticket.status==="pierdut"?"lost":"live";
+const durTxt=ms=>{const m=Math.max(1,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return d?`${d} ${d===1?"zi":"zile"} ${h} h`:h?`${h} h ${mi} min`:`${mi} min`};
+function siteCd(t){const now=Date.now(),up=t.legs.filter(l=>Date.parse(l.utc)>now);
+  if(t.status==="câștigat")return"Toate selecțiile au ieșit 🎉";
+  if(t.status==="pierdut")return"O selecție n-a ieșit";
+  if(up.length===t.legs.length)return`Primul meci începe în <b>${durTxt(Date.parse(up[0].utc)-now)}</b>`;
+  if(up.length)return`${t.legs.length-up.length} din ${t.legs.length} au început · următorul în <b>${durTxt(Date.parse(up[0].utc)-now)}</b>`;
+  return"Meciurile au început · rezultatele apar după final"}
+function countUp(el,from,to,fmt,dur=800){if(!el)return;if(RM()){el.textContent=fmt(to);return}
+  const t0=performance.now(),f=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2200)}
+const cname=id=>{const c=COMPS.find(x=>x.id===id);return c?c.n:id};
+const stakeV=()=>{const v=parseFloat(S.siteStake);return v>0?v:10};
+
+function siteTicketHTML(d){
+  const t=d.ticket,st=ST[t.status]||ST["în joc"],allReal=t.legs.every(l=>l.real),C=226.2;
+  const legs=t.legs.map((l,i)=>{const k=legMk(l),m=d.matches.find(x=>x.home===l.home&&x.away===l.away)||{},o=m.odds||{};
+    const box=x=>o[x]>1?`<span class="${l.mk===x?"on":""}"><small>${x}</small>${(+o[x]).toFixed(2)}</span>`:"";
+    const src=(m.src||[]).map(safeUrl).filter(Boolean);
+    return`<li style="--d:${i}"><button type="button" class="leg${l.res==="câștigat"?" ok":l.res==="pierdut"?" ko":""}" aria-expanded="false" data-leg="${i}">
+      <span class="tt">${roTime(new Date(l.utc))}</span>
+      <span class="tm">${esc(l.home)} – ${esc(l.away)}<small><span class="pick">${esc(k.t)}</span>${esc(k.d(l.home,l.away))}</small></span>
+      <span class="tp">${l.res?(l.res==="câștigat"?"✓ ":"✗ ")+esc(l.score||""):pc0(l.p)}<small>${l.res?l.res:"cota "+(l.real?"":"~")+l.est.toFixed(2)}</small></span>${CHEV}</button>
+      <div class="legx"><div><div class="legin">
+        <p>Șansa reală: <b>${pct(l.p)}</b></p><div class="pbar"><i data-w="${(l.p*100).toFixed(1)}"></i></div>
+        <p>${esc(cname(l.comp))} · ${roDate(roDay(new Date(l.utc)))}, ${roTime(new Date(l.utc))} · cota ${l.real?`<b>${l.est.toFixed(2)}</b> (media caselor din sursă)`:`<b>~${l.est.toFixed(2)}</b> (estimată: casele nu o dau în sursă)`}</p>
+        ${box("1")||box("X")||box("2")?`<div class="mini1x2">${box("1")}${box("X")}${box("2")}</div>`:""}
+        ${src.length?`<p>Cote: ${src.map((u,j)=>`<a href="${esc(u)}" target="_blank" rel="noopener">sursa ${j+1}</a>`).join(" · ")}</p>`:""}
+      </div></div></div></li>`}).join("");
+  const sv=stakeV(),open=t.status==="în joc"&&t.legs.some(l=>Date.parse(l.utc)>Date.now());
+  return`<div class="sitecol">
+    <div class="sitetop"><span class="st ${st[0]}">${st[1]}</span><span class="cd" id="siteCd">${siteCd(t)}</span></div>
+    <div class="hero2">
+      <div class="ring" role="img" aria-label="Șansa reală să iasă: ${pct(t.p)}"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1fc16b"/><stop offset="1" stop-color="#8af0b6"/></linearGradient></defs><circle class="bg" cx="40" cy="40" r="36"/><circle class="fg" cx="40" cy="40" r="36" data-off="${(C*(1-t.p)).toFixed(1)}"/></svg><div><b id="siteP">0%</b><small>șansă</small></div></div>
+      <div class="oddbig"><small>${allReal?"Cota totală la case":"Cota totală (aprox.)"}</small><b id="siteO" data-to="${t.est}">${allReal?"":"~"}1.00</b><small>${t.legs.length} ${t.legs.length===1?"selecție":"selecții"} · apasă pe una pentru detalii</small></div>
+    </div>
+    <ol class="legs2">${legs}</ol>
+    <div class="stake2"><div class="row2"><span class="lbl">Miza</span>${[5,10,20,50,100].map(v=>`<button type="button" class="schip" data-stake="${v}" aria-pressed="${sv===v}">${v}</button>`).join("")}<input type="number" min="1" step="1" inputmode="decimal" id="siteStake" aria-label="Miza în lei" value="${esc(sv)}"></div>
+      <div class="payout"><span>${t.status==="pierdut"?"Ar fi plătit":t.status==="câștigat"?"A plătit":"Câștig posibil"}${allReal?"":" (aprox.)"}</span><b id="siteWin">${(sv*t.est).toFixed(2)} lei</b></div></div>
+    ${d.note?`<p class="sitenote">${esc(d.note)}</p>`:""}
+    ${open?`<button type="button" class="go siteload" data-siteload="${esc(d.day)}">Încarcă pe biletul meu <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:""}
+    <p class="sitemeta">Pus pe site ${d.created?roDate(roDay(new Date(d.created)))+", "+roTime(new Date(d.created)):""}. Rămâne așa cum a fost pus.</p>
+  </div>`}
+function siteMatchesHTML(d){
+  const legOf=m=>d.ticket.legs.find(l=>l.home===m.home&&l.away===m.away);
+  return`<div class="sitem"><button type="button" class="mtoggle" aria-expanded="${siteMOpen}" data-sitem><span>Meciurile din care s-a ales (${d.matches.length})</span>${CHEV}</button>
+    <div class="mwrap"><div>${d.matches.map((m,i)=>{const o=m.odds||{},lg=legOf(m);
+      const box=k=>o[k]>1?`<span class="${lg&&lg.mk===k?"on":""}"><small>${k}</small>${(+o[k]).toFixed(2)}</span>`:"";
+      return`<div class="smrow${lg?" onb":""}" style="--d:${i}"><span class="tt">${roTime(new Date(m.utc))}</span><span class="tm">${esc(m.home)} – ${esc(m.away)}<small>${esc(cname(m.comp))}${lg?` · pe bilet: <b style="color:var(--acch)">${esc(legMk(lg).t)}</b>`:""}</small></span>
+        <span class="rt"><span class="mini1x2" style="margin:0">${box("1")}${box("X")}${box("2")}</span>${m.score?`<span class="sc">${esc(m.score)}</span>`:""}</span></div>`}).join("")}</div></div></div>`}
+function siteEmptyHTML(cur){
+  const other=siteDays().filter(x=>siteDay(x.day));
+  return`<div class="siteempty anim-0"><svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 6v12" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg>
+    <p>${cur.n<0?"Pentru ieri nu avem bilet salvat.":cur.n===0?"Biletul de azi nu e încă pe site.":`Biletul pentru ${cur.n===1?"mâine":"poimâine"} nu e încă pe site: se face când apar cotele caselor pentru meciurile zilei.`}</p>
+    ${other.length?`<div class="btns" style="justify-content:center">${other.map(x=>`<button type="button" class="chip" data-sitetab="${siteDays().indexOf(x)}">Vezi ${x.l.toLowerCase()}</button>`).join("")}</div>`:""}</div>`}
+function siteFootHTML(){
+  const past=SITE.days.filter(x=>x.ticket&&!x.retro&&(x.ticket.status==="câștigat"||x.ticket.status==="pierdut")),won=past.filter(x=>x.ticket.status==="câștigat").length;
+  return(past.length?`<span class="rec" aria-hidden="true">${past.slice(-10).map(x=>`<i class="${x.ticket.status==="câștigat"?"w":"l"}"></i>`).join("")}</span><span>Până acum: <b style="color:var(--ink)">${won} din ${past.length}</b> bilete ale site-ului au ieșit.</span>`:"")+
+    `<span>Un bilet de cota 2 iese, după cote, cam o dată din două; de cota 4, cam o dată din cinci. Nu e un pont sigur.</span>`}
+function siteShellRender(){
+  const box=$("siteBox");
+  box.innerHTML=`<div class="sitehead"><h2 id="siteTitle"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z" fill="#1fc16b"/><path d="M9 6v12" stroke="#03170b" stroke-width="1.6" stroke-dasharray="2 2"/></svg>Biletul site-ului</h2>
+    <div class="dayseg" role="tablist" aria-label="Ziua"><span class="ind" aria-hidden="true"></span>${siteDays().map((x,i)=>`<button type="button" role="tab" id="sitetab${i}" aria-controls="siteBody" aria-selected="false" tabindex="-1" data-sitetab="${i}"><span class="dd s-${dayState(siteDay(x.day))}"></span>${x.l}<small>${roWk(x.day)}</small></button>`).join("")}</div>
+    <button type="button" class="sitehelp" aria-expanded="false" data-sitehelp>Cum se alege? ⓘ</button>
+    <span class="siteswipe">← Glisează pe bilet ca să schimbi ziua →</span>
+    <div class="siterule"><div><p>Un singur bilet pe zi, cu cota totală între <b>2 și 4</b>. Dintre toate combinațiile din meciurile zilei se alege cea cu cea mai mare șansă reală (din cotele caselor, fără marjă), fiecare selecție cu peste 50%. La șanse aproape egale câștigă biletul cu mai puține meciuri. Punctul de pe zi: <span class="dd s-live"></span>în joc, <span class="dd s-win"></span>câștigat, <span class="dd s-lost"></span>pierdut.</p></div></div>
+  </div><div id="siteBody" role="tabpanel"></div><div class="sitefoot" id="siteFoot"></div>`;
+  siteShell=true;
+  /* glisare pe telefon */
+  let x0=null,y0=null;const body=$("siteBody");
+  body.addEventListener("touchstart",e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+  body.addEventListener("touchend",e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>60&&Math.abs(dy)<45){const n=siteTab+(dx<0?1:-1);if(n>=0&&n<4)siteGo(n,true)}},{passive:true});
+}
+function siteGo(i,focus){const dir=i>siteTab?"r":i<siteTab?"l":"0";siteTab=i;renderSiteDay(dir);if(focus){const t=$("sitetab"+i);if(t)t.focus()}}
+function renderSiteDay(dir){
+  const days=siteDays(),cur=days[siteTab],d=siteDay(cur.day),box=$("siteBox");
+  document.querySelectorAll("[data-sitetab][role=tab]").forEach((b,i)=>{b.setAttribute("aria-selected",String(i===siteTab));b.tabIndex=i===siteTab?0:-1});
+  box.querySelector(".dayseg").style.setProperty("--i",siteTab);
+  $("siteBody").setAttribute("aria-labelledby","sitetab"+siteTab);
+  $("siteBody").innerHTML=d?`<div class="siteview anim-${dir||"0"}">${siteTicketHTML(d)}${siteMatchesHTML(d)}</div>`:siteEmptyHTML(cur);
+  $("siteFoot").innerHTML=siteFootHTML();
+  const stt=dayState(d);box.classList.toggle("won",stt==="win");
+  box.querySelectorAll(".confetti").forEach(c=>c.remove());
+  if(!d)return;
+  const t=d.ticket,allReal=t.legs.every(l=>l.real);
+  countUp($("siteO"),1,t.est,v=>(allReal?"":"~")+v.toFixed(2));
+  countUp($("siteP"),0,t.p*100,v=>v.toFixed(1)+"%");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const fg=box.querySelector(".ring .fg");if(fg)fg.style.strokeDashoffset=fg.dataset.off}));
+  if(stt==="win"&&!RM()){const c=document.createElement("div");c.className="confetti";const col=["#1fc16b","#ffc93c","#8af0b6","#fff","#ff9b8a"];
+    c.innerHTML=Array.from({length:26},(_,k)=>`<i style="left:${Math.random()*100}%;background:${col[k%5]};animation-delay:${(Math.random()*.5).toFixed(2)}s"></i>`).join("");box.appendChild(c);setTimeout(()=>c.remove(),2600)}
+  if(stt==="lost"){const r=box.querySelector(".sitetop .st");if(r)r.classList.add("lostshake")}
+}
+function renderSite(){const box=$("siteBox");if(!box)return;
+  if(!SITE||!SITE.days.length){box.innerHTML="";box.hidden=true;return}box.hidden=false;
+  if(siteShell&&renderSite.done===SITE)return;
+  if(!siteShell)siteShellRender();
+  renderSite.done=SITE;renderSiteDay("0");
+  clearInterval(siteTimer);siteTimer=setInterval(()=>{const d=siteDay(siteDays()[siteTab].day),el=$("siteCd");if(d&&el)el.innerHTML=siteCd(d.ticket)},30000);
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sitetab],[data-siteload],[data-leg],[data-sitem],[data-sitehelp],[data-stake]");if(!b||!b.closest("#siteBox"))return;
+  if(b.dataset.sitetab!==undefined){siteGo(+b.dataset.sitetab,b.getAttribute("role")==="tab");return}
+  if(b.dataset.leg!==undefined){const on=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(on));
+    if(on){const i=b.nextElementSibling.querySelector(".pbar i");requestAnimationFrame(()=>requestAnimationFrame(()=>{if(i)i.style.width=i.dataset.w+"%"}))}return}
+  if(b.dataset.sitem!==undefined){siteMOpen=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(siteMOpen));return}
+  if(b.dataset.sitehelp!==undefined){const on=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(on));$("siteBox").querySelector(".siterule").classList.toggle("open",on);return}
+  if(b.dataset.stake!==undefined){setSiteStake(+b.dataset.stake);const i=$("siteStake");if(i)i.value=b.dataset.stake;return}
+  const d=SITE&&SITE.days.find(x=>x.day===b.dataset.siteload);if(!d||!d.ticket)return;
+  S.slip=d.ticket.legs.map(l=>({src:"site",comp:l.comp,home:l.home,away:l.away,mk:l.mk,pm:l.p,utc:l.utc,day:d.day,odd:l.real&&l.est>1?l.est.toFixed(2):""}));S.stake=String(stakeV());save();slipMarks();slipBar();
+  toast(`✓ ${d.ticket.legs.length} selecții puse pe biletul tău`);
+  setTimeout(()=>{if(location.hash!=="#bilet")location.hash="bilet";else show("bilet")},RM()?0:650)});
+function setSiteStake(v){const d=siteDay(siteDays()[siteTab].day);const old=stakeV();S.siteStake=String(v);save();
+  document.querySelectorAll("#siteBox [data-stake]").forEach(c=>c.setAttribute("aria-pressed",String(+c.dataset.stake===v)));
+  if(d&&v>0){const est=d.ticket.est;countUp($("siteWin"),old*est,v*est,x=>x.toFixed(2)+" lei",450)}}
+document.addEventListener("input",e=>{if(e.target.id!=="siteStake")return;const v=parseFloat(e.target.value);if(v>0)setSiteStake(v)});
+document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-sitetab][role=tab]");if(!b)return;
+  let n=null;if(e.key==="ArrowRight")n=(siteTab+1)%4;else if(e.key==="ArrowLeft")n=(siteTab+3)%4;else if(e.key==="Home")n=0;else if(e.key==="End")n=3;
+  if(n!==null){e.preventDefault();siteGo(n,true)}});
+let aziF="all";
+function renderAzi(){
+  renderSite();
+  const has=hasAzi();$("navAzi").classList.toggle("hide",!has);if(!has)return;
+  const isToday=TODAY.day===roDay(new Date());
+  $("aziTitle").textContent=(isToday?"Meciurile de azi, ":"Meciurile din ")+roDate(TODAY.day);
+  $("navAziCount").textContent=TODAY.matches.length;
+  S.todayOdds=S.todayOdds||{};
+  $("aziN").textContent=S.n===38?"38 a ieșit varianta cea mai precisă în test.":`Cu ${S.n} meciuri calculul e mai „nervos”; testul a ieșit cel mai bine cu 38.`;
+  renderXiBox();renderTix();
+  const groups=[];TODAY.matches.forEach((m,i)=>{let g=groups.find(x=>x.comp===m.comp);if(!g)groups.push(g={comp:m.comp,items:[]});g.items.push([i,m])});
+  if(aziF!=="all"&&!groups.some(g=>g.comp===aziF))aziF="all";
+  const cname=id=>{const c=COMPS.find(x=>x.id===id);return c?c.n:id};
+  $("aziFilter").innerHTML=groups.length<2?"":`<button type="button" class="chip" data-azf="all" aria-pressed="${aziF==="all"}">Toate <b>${TODAY.matches.length}</b></button>`+
+    groups.map(g=>`<button type="button" class="chip" data-azf="${esc(g.comp)}" aria-pressed="${aziF===g.comp}">${flagHTML(g.comp)}${esc(cname(g.comp))} <b>${g.items.length}</b></button>`).join("");
+  $("aziList").innerHTML=groups.filter(g=>aziF==="all"||g.comp===aziF).map(g=>
+    `<section class="lg"><h2 class="lghead">${flagHTML(g.comp)}<span>${esc(cname(g.comp))}</span><span>${g.items.length===1?"1 meci":g.items.length+" meciuri"}</span></h2>`+g.items.map(([i,m])=>aziRow(i,m)).join("")+`</section>`).join("");
+  $("aziNote").textContent=`Lista meciurilor: football-data.org, actualizată ${new Date(TODAY.updated).toLocaleString("ro-RO",{timeZone:"Europe/Bucharest",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}. Cotele le scrii tu și rămân salvate în acest browser.`+(TODAY.day<roDay(new Date())?" Lista nu e de azi: cere-i lui Claude o actualizare.":"");
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-azf]");if(!b)return;aziF=b.dataset.azf;renderAzi();});
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.az===undefined)return;
+  const i=+t.dataset.az,m=TODAY.matches[i],key=aziKey(m);S.todayOdds=S.todayOdds||{};
+  S.todayOdds[key]=Object.assign({},aziOdds(m),{[t.dataset.k]:t.value});save();aziUpdate(i);});
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-azgo]");if(!b)return;
+  const m=TODAY.matches[+b.dataset.azgo];S.comp=m.comp;$("comp").value=m.comp;fillSelects();S.H=m.home;S.A=m.away;fillSelects();
+  const st=S.todayOdds&&S.todayOdds[aziKey(m)]||(m.hint||{}),mo=m.market&&m.market.odds||{};S.odds=Object.assign({},S.odds,{o1:st.o1||"",ox:st.ox||"",o2:st.o2||"",oo25:mo.o25?String(mo.o25):"",ou25:mo.u25?String(mo.u25):"",ogg:"",ong:""});
+  ["o1","ox","o2","oo25","ou25","ogg","ong"].forEach(i=>{if($(i))$(i).value=S.odds[i]||""});
+  setLeagueInputs();full();if(location.hash!=="#meci")location.hash="meci";else show("meci");});
+
+/* ===== pagini și bara fixă ===== */
+const VIEWS=["azi","meci","bilet","info"];
+let barVisible=true;
+function stickCheck(){$("stick").classList.toggle("show",document.body.dataset.view==="meci"&&!barVisible&&!document.body.classList.contains("nodata"))}
+function show(v){
+  if(!VIEWS.includes(v)||(v==="azi"&&!hasAzi()))v=hasAzi()?"azi":"meci";
+  document.body.dataset.view=v;
+  document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!=="v-"+v);
+  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.view===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo(0,0);stickCheck();if(v==="bilet")renderSlip();slipBar();
+}
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+document.querySelectorAll("a[data-view]").forEach(a=>a.addEventListener("click",e=>{if(location.hash==="#"+a.dataset.view){e.preventDefault();show(a.dataset.view)}}));
+const stickObs=new IntersectionObserver(es=>{barVisible=es[0].isIntersecting;stickCheck()},{rootMargin:"-60px 0px 0px 0px"});
+stickObs.observe($("bigbar"));
+function segUpdate(){document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===S.n)))}
+
+function onTeamChange(){for(const s of["H","A"]){S[s]=$("sel"+s).value;$("oth"+s).classList.toggle("hide",S[s]!==OTHER)}full();if(MODE==="api")refreshApi()}
+$("comp").addEventListener("change",async()=>{S.comp=$("comp").value;setLeagueInputs();if(MODE==="api")await loadApiTeams();fillSelects();full();if(MODE==="api")refreshApi()});
+$("selH").addEventListener("change",onTeamChange);$("selA").addEventListener("change",onTeamChange);
+for(const s of["H","A"])$("oth"+s).addEventListener("change",()=>{S["oth"+s]=$("oth"+s).value;full()});
+["ref","neutral","derby","lh","la","lc","lk",...OD].forEach(id=>$(id).addEventListener("input",()=>{saveInputs();if(["lh","la","lc","lk"].includes(id)){renderCard("H");renderCard("A")}render()}));
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{S.n=+b.dataset.n;segUpdate();full()}));
+$("swap").addEventListener("click",()=>{[S.H,S.A]=[S.A,S.H];[S.othH,S.othA]=[S.othA,S.othH];const a=$("o1").value;$("o1").value=$("o2").value;$("o2").value=a;saveInputs();
+  for(const s of["H","A"]){$("sel"+s).value=S[s];$("oth"+s).value=S["oth"+s]||"";$("oth"+s).classList.toggle("hide",S[s]!==OTHER)}full();if(MODE==="api")refreshApi()});
+$("clear").addEventListener("click",()=>{OD.forEach(i=>$(i).value="");saveInputs();render()});
+const tabs=[...document.querySelectorAll("[role=tab]")];
+function selTab(b){tabs.forEach(x=>{x.setAttribute("aria-selected",String(x===b));x.tabIndex=x===b?0:-1});document.querySelectorAll("[role=tabpanel]").forEach(p=>p.classList.toggle("hide",p.dataset.panel!==b.dataset.tab))}
+tabs.forEach((b,i)=>{b.addEventListener("click",()=>selTab(b));b.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];n.focus();selTab(n)}})});
+for(const side of["H","A"]){
+  const el=$("card"+side);
+  el.addEventListener("input",e=>{const t=e.target;if(t.dataset.man){const n=teamOf(side).name,m=S.manual[n]=S.manual[n]||{};
+    if(t.value==="")delete m[t.dataset.k];else m[t.dataset.k]=t.value;save();render()}});
+  el.addEventListener("change",e=>{const t=e.target,n=teamOf(side).name,i=+t.dataset.i,list=injuriesOf(side),j=list[i];
+    if(!j||(!("injout" in t.dataset)&&!("injimp" in t.dataset)))return;
+    const patch="injout" in t.dataset?{out:t.checked}:{impact:+t.value};
+    if(j.extra){const x=S.injx[n];const k=x.indexOf(x.find(y=>y.player===j.player));if(k>=0)Object.assign(x[k],patch)}
+    else{S.inj[n]=S.inj[n]||{};S.inj[n][j.player]=Object.assign(S.inj[n][j.player]||{},patch)}
+    save();renderCard(side);render()});
+  el.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const n=teamOf(side).name;
+    if("clrman" in t.dataset){delete S.manual[n];full()}
+    else if("retry" in t.dataset){refreshApi()}
+    else if("injadd" in t.dataset){const p=el.querySelector("[data-newp]").value.trim();if(!p)return;
+      (S.injx[n]=S.injx[n]||[]).push({player:p,pos:el.querySelector("[data-newpos]").value,impact:+el.querySelector("[data-newimp]").value,reason:"",out:true});full()}
+    else if("injdel" in t.dataset){const j=injuriesOf(side)[+t.dataset.i];if(j&&j.extra){S.injx[n]=(S.injx[n]||[]).filter(y=>y.player!==j.player);full()}}});
+}
+$("impBtn").addEventListener("click",()=>{const m=$("impMsg");try{const j=JSON.parse($("imp").value);
+  if(!j||typeof j!=="object"||Array.isArray(j))throw new Error("trebuie un obiect cu numele echipelor drept chei");
+  const names=Object.keys(j).filter(k=>j[k]&&Array.isArray(j[k].matches));if(!names.length)throw new Error("nicio echipă cu lista „matches”");
+  names.forEach(k=>S.imported[k]=j[k]);RVER++;m.textContent="Încărcat: "+names.join(", ")+".";fillSelects();full()}catch(e){m.textContent="JSON invalid: "+e.message}});
+$("impClr").addEventListener("click",()=>{S.imported={};RVER++;$("impMsg").textContent="Datele lipite au fost șterse.";fillSelects();full()});
+
+(async()=>{
+  pickSetup("H");pickSetup("A");
+  $("comp").innerHTML=COMPS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");
+  if(!COMPS.some(c=>c.id===S.comp))S.comp="sl";
+  $("comp").value=S.comp;setLeagueInputs();segUpdate();selTab(tabs[0]);
+  $("ref").value=S.ref||"";$("neutral").checked=!!S.neutral;$("derby").checked=!!S.derby;OD.forEach(i=>$(i).value=S.odds[i]||"");
+  if(MODE==="api"){$("howStatic").classList.add("hide");$("howApi").classList.remove("hide")}
+  fillSelects();full();
+  if(MODE==="static"){await loadStatic();fillSelects();full()}
+  else{await loadApiTeams();fillSelects();full();refreshApi()}
+  show(location.hash.slice(1));
+})();
+window.FP={get today(){return TODAY},set today(v){TODAY=v},get S(){return S},save,computeFor,MK,VIEWS,show,renderAzi,slipCalc,slipMarks,slipBar};
+}
+</script>
+<script src="simulator.js"></script>
+<script src="live.js"></script>
+<script src="ordine.js"></script>
+<script src="pariuri.js"></script>
+</body>
+</html>
+
+</body></html>

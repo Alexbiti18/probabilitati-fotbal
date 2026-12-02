@@ -1,0 +1,838 @@
+{
+ "days": [
+  {
+   "day": "2026-12-01",
+   "created": "2026-12-02T19:47:05.353Z",
+   "note": "Făcut pe 2 decembrie, după meciuri, doar din cotele de dinainte de meci (aceeași regulă ca la celelalte zile), ca să vezi cum ar fi ieșit. Nu e un pont dat înainte.",
+   "retro": true,
+   "rules": {
+    "lo": 2,
+    "hi": 4,
+    "pMin": 0.5,
+    "estMin": 1.1,
+    "margin": 0.06
+   },
+   "matches": [
+    {
+     "utc": "2026-12-01T20:00:00Z",
+     "comp": "epl",
+     "home": "Coventry City",
+     "away": "Ipswich Town",
+     "odds": {
+      "1": 2.45,
+      "2": 2.9,
+      "12": 1.32,
+      "X": 3.35,
+      "o25": 1.68,
+      "u25": 2.17,
+      "gg": 1.52,
+      "ng": 2.43,
+      "1X": 1.4,
+      "X2": 1.54
+     },
+     "src": [
+      "https://www.sportsgambler.com/betting-tips/football/coventry-vs-ipswich-prediction-lineups-odds-2026-12-01/"
+     ],
+     "score": "2-0",
+     "market": {
+      "p": {
+       "1": 0.3882,
+       "2": 0.3279,
+       "12": 0.7161,
+       "X": 0.2839,
+       "1X": 0.6721,
+       "X2": 0.6118,
+       "o15": 0.7985,
+       "u15": 0.2015,
+       "o25": 0.5636,
+       "u25": 0.4364,
+       "o35": 0.336,
+       "u35": 0.664,
+       "gg": 0.6152,
+       "ng": 0.3848
+      },
+      "lam": [
+       1.525,
+       1.4
+      ],
+      "margin": 0.0515
+     }
+    },
+    {
+     "utc": "2026-12-01T20:00:00Z",
+     "comp": "cit",
+     "home": "Inter",
+     "away": "Genoa",
+     "odds": {
+      "1": 1.24
+     },
+     "src": [
+      "https://www.fcinter1908.it/quote-inter/inter-genoa-pronostico-coppa-italia/"
+     ],
+     "score": "1-0",
+     "market": {
+      "p": {
+       "1": 0.7608
+      },
+      "lam": null,
+      "margin": null
+     }
+    }
+   ],
+   "ticket": {
+    "legs": [
+     {
+      "utc": "2026-12-01T20:00:00Z",
+      "comp": "epl",
+      "home": "Coventry City",
+      "away": "Ipswich Town",
+      "mk": "o25",
+      "p": 0.5636,
+      "est": 1.68,
+      "real": true,
+      "res": "pierdut",
+      "score": "2-0"
+     },
+     {
+      "utc": "2026-12-01T20:00:00Z",
+      "comp": "cit",
+      "home": "Inter",
+      "away": "Genoa",
+      "mk": "1",
+      "p": 0.7608,
+      "est": 1.24,
+      "real": true,
+      "res": "câștigat",
+      "score": "1-0"
+     }
+    ],
+    "p": 0.4288,
+    "est": 2.0832,
+    "status": "pierdut"
+   }
+  },
+  {
+   "day": "2026-12-02",
+   "created": "2026-12-02T17:44:14.227Z",
+   "note": "E biletul oficial „de cota 2” al zilei, publicat la 19:44, înainte să înceapă meciurile de pe el. Se potrivește regulii (cota 2–4, cea mai mare șansă).",
+   "rules": {
+    "lo": 2,
+    "hi": 4,
+    "pMin": 0.5,
+    "estMin": 1.1,
+    "margin": 0.06
+   },
+   "matches": [
+    {
+     "utc": "2026-12-02T18:00:00Z",
+     "comp": "liga",
+     "home": "Real Sociedad",
+     "away": "Real Madrid",
+     "odds": {
+      "1": 5.81,
+      "2": 1.43,
+      "X": 5.19,
+      "o25": 1.3,
+      "u25": 3.38
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.1617,
+       "2": 0.6572,
+       "12": 0.8189,
+       "X": 0.1811,
+       "1X": 0.3428,
+       "X2": 0.8383,
+       "o15": 0.8962,
+       "u15": 0.1038,
+       "o25": 0.7222,
+       "u25": 0.2778,
+       "o35": 0.5214,
+       "u35": 0.4786,
+       "gg": 0.6568,
+       "ng": 0.3432
+      },
+      "lam": [
+       1.225,
+       2.55
+      ],
+      "margin": 0.0641
+     }
+    },
+    {
+     "utc": "2026-12-02T19:30:00Z",
+     "comp": "epl",
+     "home": "Chelsea",
+     "away": "Crystal Palace",
+     "odds": {
+      "1": 1.55,
+      "2": 5.07,
+      "X": 4.33,
+      "o25": 1.47,
+      "u25": 2.58
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.6011,
+       "2": 0.1838,
+       "12": 0.7848,
+       "X": 0.2152,
+       "1X": 0.8162,
+       "X2": 0.3989,
+       "o15": 0.8456,
+       "u15": 0.1544,
+       "o25": 0.637,
+       "u25": 0.363,
+       "o35": 0.4141,
+       "u35": 0.5859,
+       "gg": 0.604,
+       "ng": 0.396
+      },
+      "lam": [
+       2.15,
+       1.125
+      ],
+      "margin": 0.0733
+     }
+    },
+    {
+     "utc": "2026-12-02T19:30:00Z",
+     "comp": "epl",
+     "home": "Liverpool",
+     "away": "Sunderland",
+     "odds": {
+      "1": 1.3,
+      "2": 9.25,
+      "X": 5.51,
+      "o25": 1.55,
+      "u25": 2.37
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.7265,
+       "2": 0.1021,
+       "12": 0.8286,
+       "X": 0.1714,
+       "1X": 0.8979,
+       "X2": 0.2735,
+       "o15": 0.8285,
+       "u15": 0.1715,
+       "o25": 0.6046,
+       "u25": 0.3954,
+       "o35": 0.3863,
+       "u35": 0.6137,
+       "gg": 0.4954,
+       "ng": 0.5046
+      },
+      "lam": [
+       2.375,
+       0.775
+      ],
+      "margin": 0.0588
+     }
+    },
+    {
+     "utc": "2026-12-02T19:30:00Z",
+     "comp": "epl",
+     "home": "Hull City",
+     "away": "Nottingham Forest",
+     "odds": {
+      "1": 3.8,
+      "2": 1.93,
+      "X": 3.48,
+      "o25": 1.88,
+      "u25": 1.85
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.2463,
+       "2": 0.4849,
+       "12": 0.7311,
+       "X": 0.2689,
+       "1X": 0.5151,
+       "X2": 0.7537,
+       "o15": 0.7562,
+       "u15": 0.2438,
+       "o25": 0.496,
+       "u25": 0.504,
+       "o35": 0.2804,
+       "u35": 0.7196,
+       "gg": 0.5352,
+       "ng": 0.4648
+      },
+      "lam": [
+       1.075,
+       1.6
+      ],
+      "margin": 0.0686
+     }
+    },
+    {
+     "utc": "2026-12-02T19:30:00Z",
+     "comp": "epl",
+     "home": "Manchester City",
+     "away": "Leeds United",
+     "odds": {
+      "1": 1.63,
+      "2": 4.75,
+      "X": 4.14,
+      "o25": 1.56,
+      "u25": 2.34
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.5757,
+       "2": 0.1976,
+       "12": 0.7733,
+       "X": 0.2267,
+       "1X": 0.8024,
+       "X2": 0.4243,
+       "o15": 0.8232,
+       "u15": 0.1768,
+       "o25": 0.6,
+       "u25": 0.4,
+       "o35": 0.3752,
+       "u35": 0.6248,
+       "gg": 0.5848,
+       "ng": 0.4152
+      },
+      "lam": [
+       2,
+       1.1
+      ],
+      "margin": 0.0656
+     }
+    },
+    {
+     "utc": "2026-12-02T20:15:00Z",
+     "comp": "epl",
+     "home": "Newcastle",
+     "away": "Manchester United",
+     "odds": {
+      "1": 2.26,
+      "2": 2.77,
+      "X": 3.8,
+      "o25": 1.45,
+      "u25": 2.62
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.4148,
+       "2": 0.3385,
+       "12": 0.7533,
+       "X": 0.2467,
+       "1X": 0.6615,
+       "X2": 0.5852,
+       "o15": 0.8524,
+       "u15": 0.1476,
+       "o25": 0.6437,
+       "u25": 0.3563,
+       "o35": 0.4252,
+       "u35": 0.5748,
+       "gg": 0.6631,
+       "ng": 0.3369
+      },
+      "lam": [
+       1.75,
+       1.575
+      ],
+      "margin": 0.0666
+     }
+    },
+    {
+     "utc": "2026-12-02T20:15:00Z",
+     "comp": "epl",
+     "home": "Brentford",
+     "away": "Arsenal",
+     "odds": {
+      "1": 3.76,
+      "2": 1.91,
+      "X": 3.59,
+      "o25": 1.76,
+      "u25": 2
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.249,
+       "2": 0.4902,
+       "12": 0.7392,
+       "X": 0.2608,
+       "1X": 0.5098,
+       "X2": 0.751,
+       "o15": 0.7781,
+       "u15": 0.2219,
+       "o25": 0.5319,
+       "u25": 0.4681,
+       "o35": 0.3081,
+       "u35": 0.6919,
+       "gg": 0.558,
+       "ng": 0.442
+      },
+      "lam": [
+       1.125,
+       1.675
+      ],
+      "margin": 0.0681
+     }
+    },
+    {
+     "utc": "2026-12-02T20:15:00Z",
+     "comp": "epl",
+     "home": "Bournemouth",
+     "away": "Brighton",
+     "odds": {
+      "1": 2.13,
+      "2": 3.14,
+      "X": 3.53,
+      "o25": 1.67,
+      "u25": 2.13
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.4383,
+       "2": 0.2973,
+       "12": 0.7356,
+       "X": 0.2644,
+       "1X": 0.7027,
+       "X2": 0.5617,
+       "o15": 0.7984,
+       "u15": 0.2016,
+       "o25": 0.5605,
+       "u25": 0.4395,
+       "o35": 0.336,
+       "u35": 0.664,
+       "gg": 0.5933,
+       "ng": 0.4067
+      },
+      "lam": [
+       1.625,
+       1.3
+      ],
+      "margin": 0.0712
+     }
+    },
+    {
+     "utc": "2026-12-02T20:15:00Z",
+     "comp": "epl",
+     "home": "Aston Villa",
+     "away": "Everton",
+     "odds": {
+      "1": 1.95,
+      "2": 3.59,
+      "X": 3.64,
+      "o25": 1.68,
+      "u25": 2.1
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.481,
+       "2": 0.2613,
+       "12": 0.7423,
+       "X": 0.2577,
+       "1X": 0.7387,
+       "X2": 0.519,
+       "o15": 0.7944,
+       "u15": 0.2056,
+       "o25": 0.5556,
+       "u25": 0.4444,
+       "o35": 0.3304,
+       "u35": 0.6696,
+       "gg": 0.5801,
+       "ng": 0.4199
+      },
+      "lam": [
+       1.7,
+       1.2
+      ],
+      "margin": 0.0661
+     }
+    },
+    {
+     "utc": "2026-12-02T20:30:00Z",
+     "comp": "liga",
+     "home": "Barcelona",
+     "away": "Atlético Madrid",
+     "odds": {
+      "1": 1.38,
+      "2": 6.24,
+      "X": 5.43,
+      "o25": 1.26,
+      "u25": 3.65
+     },
+     "src": [
+      "https://www.football-data.co.uk/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.6778,
+       "2": 0.1499,
+       "12": 0.8277,
+       "X": 0.1723,
+       "1X": 0.8501,
+       "X2": 0.3222,
+       "o15": 0.9061,
+       "u15": 0.0939,
+       "o25": 0.7434,
+       "u25": 0.2566,
+       "o35": 0.5467,
+       "u35": 0.4533,
+       "gg": 0.6629,
+       "ng": 0.3371
+      },
+      "lam": [
+       2.675,
+       1.225
+      ],
+      "margin": 0.0691
+     }
+    }
+   ],
+   "ticket": {
+    "legs": [
+     {
+      "utc": "2026-12-02T20:15:00Z",
+      "comp": "epl",
+      "home": "Bournemouth",
+      "away": "Brighton",
+      "mk": "u35",
+      "p": 0.664,
+      "est": 1.4208,
+      "real": false,
+      "res": null,
+      "score": null
+     },
+     {
+      "utc": "2026-12-02T20:15:00Z",
+      "comp": "epl",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "mk": "u35",
+      "p": 0.6696,
+      "est": 1.4089,
+      "real": false,
+      "res": null,
+      "score": null
+     }
+    ],
+    "p": 0.4446,
+    "est": 2.0017,
+    "status": "în joc"
+   }
+  },
+  {
+   "day": "2026-12-03",
+   "created": "2026-12-02T19:47:17.474Z",
+   "rules": {
+    "lo": 2,
+    "hi": 4,
+    "pMin": 0.5,
+    "estMin": 1.1,
+    "margin": 0.06
+   },
+   "matches": [
+    {
+     "utc": "2026-12-03T20:00:00Z",
+     "comp": "epl",
+     "home": "Tottenham Hotspur",
+     "away": "Fulham",
+     "odds": {
+      "1": 1.73,
+      "2": 4.6,
+      "X": 3.75,
+      "o25": 1.8,
+      "u25": 2,
+      "gg": 1.8,
+      "ng": 1.95
+     },
+     "src": [
+      "https://thefootballfaithful.com/tottenham-hotspur-vs-fulham-prediction-odds-03-12-2026/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.5442,
+       "2": 0.2047,
+       "12": 0.7489,
+       "X": 0.2511,
+       "1X": 0.7953,
+       "X2": 0.4558,
+       "o15": 0.7735,
+       "u15": 0.2265,
+       "o25": 0.5263,
+       "u25": 0.4737,
+       "o35": 0.3025,
+       "u35": 0.6975,
+       "gg": 0.52,
+       "ng": 0.48
+      },
+      "lam": [
+       1.775,
+       1
+      ],
+      "margin": 0.0621
+     }
+    },
+    {
+     "utc": "2026-12-03T20:00:00Z",
+     "comp": "cit",
+     "home": "Juventus",
+     "away": "Sassuolo",
+     "odds": {
+      "1": 1.3,
+      "2": 10,
+      "X": 5,
+      "o25": 1.53,
+      "u25": 2.4
+     },
+     "src": [
+      "https://www.mightytips.com/football-predictions/juventus-vs-sassuolo-prediction-03-12-2026/",
+      "https://www.juventus.com/en/news/articles/coppa-italia-2026-27-date-and-kick-off-time-for-juventus-round-of-16-tie"
+     ],
+     "market": {
+      "p": {
+       "1": 0.7194,
+       "2": 0.0935,
+       "12": 0.8129,
+       "X": 0.1871,
+       "1X": 0.9065,
+       "X2": 0.2806,
+       "o15": 0.8285,
+       "u15": 0.1715,
+       "o25": 0.6107,
+       "u25": 0.3893,
+       "o35": 0.3863,
+       "u35": 0.6137,
+       "gg": 0.4954,
+       "ng": 0.5046
+      },
+      "lam": [
+       2.375,
+       0.775
+      ],
+      "margin": 0.0692
+     }
+    }
+   ],
+   "ticket": {
+    "legs": [
+     {
+      "utc": "2026-12-03T20:00:00Z",
+      "comp": "epl",
+      "home": "Tottenham Hotspur",
+      "away": "Fulham",
+      "mk": "1",
+      "p": 0.5442,
+      "est": 1.73,
+      "real": true,
+      "res": null,
+      "score": null
+     },
+     {
+      "utc": "2026-12-03T20:00:00Z",
+      "comp": "cit",
+      "home": "Juventus",
+      "away": "Sassuolo",
+      "mk": "12",
+      "p": 0.8129,
+      "est": 1.1605,
+      "real": false,
+      "res": null,
+      "score": null
+     }
+    ],
+    "p": 0.4424,
+    "est": 2.0077,
+    "status": "în joc"
+   }
+  },
+  {
+   "day": "2026-12-04",
+   "created": "2026-12-02T19:47:21.467Z",
+   "rules": {
+    "lo": 2,
+    "hi": 4,
+    "pMin": 0.5,
+    "estMin": 1.1,
+    "margin": 0.06
+   },
+   "matches": [
+    {
+     "utc": "2026-12-04T19:30:00Z",
+     "comp": "bund",
+     "home": "Bayern München",
+     "away": "SC Paderborn",
+     "odds": {
+      "1": 1.16,
+      "2": 13,
+      "X": 8.5,
+      "o25": 1.2,
+      "u25": 4.5
+     },
+     "src": [
+      "https://www.mightytips.com/football-predictions/bayern-munich-vs-paderborn-prediction-04-12-2026/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.8159,
+       "2": 0.0728,
+       "12": 0.8887,
+       "X": 0.1113,
+       "1X": 0.9272,
+       "X2": 0.1841,
+       "o15": 0.9256,
+       "u15": 0.0744,
+       "o25": 0.7895,
+       "u25": 0.2105,
+       "o35": 0.6044,
+       "u35": 0.3956,
+       "gg": 0.5843,
+       "ng": 0.4157
+      },
+      "lam": [
+       3.275,
+       0.925
+      ],
+      "margin": 0.0566
+     }
+    },
+    {
+     "utc": "2026-12-04T19:45:00Z",
+     "comp": "seriea",
+     "home": "Bologna",
+     "away": "Roma",
+     "odds": {
+      "1": 4.7,
+      "2": 1.69,
+      "X": 4.1,
+      "o25": 1.66,
+      "u25": 2.2
+     },
+     "src": [
+      "https://www.mightytips.com/football-predictions/bologna-vs-as-roma-prediction-04-12-2026/",
+      "https://www.libero.it/scommesse/calcio/serie-a/bologna-vs-roma-2026-12-04/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.2029,
+       "2": 0.5644,
+       "12": 0.7674,
+       "X": 0.2326,
+       "1X": 0.4356,
+       "X2": 0.7971,
+       "o15": 0.8091,
+       "u15": 0.1909,
+       "o25": 0.5699,
+       "u25": 0.4301,
+       "o35": 0.3528,
+       "u35": 0.6472,
+       "gg": 0.5709,
+       "ng": 0.4291
+      },
+      "lam": [
+       1.075,
+       1.925
+      ],
+      "margin": 0.0484
+     }
+    },
+    {
+     "utc": "2026-12-04T19:45:00Z",
+     "comp": "l1",
+     "home": "Toulouse",
+     "away": "Paris Saint-Germain",
+     "odds": {
+      "1": 6.3,
+      "2": 1.45,
+      "X": 4.75,
+      "o25": 1.44,
+      "u25": 2.75
+     },
+     "src": [
+      "https://www.mightytips.com/football-predictions/toulouse-vs-psg-prediction-04-12-2026/"
+     ],
+     "market": {
+      "p": {
+       "1": 0.1499,
+       "2": 0.6513,
+       "12": 0.8012,
+       "X": 0.1988,
+       "1X": 0.3487,
+       "X2": 0.8501,
+       "o15": 0.857,
+       "u15": 0.143,
+       "o25": 0.6563,
+       "u25": 0.3437,
+       "o35": 0.4362,
+       "u35": 0.5638,
+       "gg": 0.5932,
+       "ng": 0.4068
+      },
+      "lam": [
+       1.05,
+       2.325
+      ],
+      "margin": 0.0589
+     }
+    }
+   ],
+   "ticket": {
+    "legs": [
+     {
+      "utc": "2026-12-04T19:30:00Z",
+      "comp": "bund",
+      "home": "Bayern München",
+      "away": "SC Paderborn",
+      "mk": "o25",
+      "p": 0.7895,
+      "est": 1.2,
+      "real": true,
+      "res": null,
+      "score": null
+     },
+     {
+      "utc": "2026-12-04T19:45:00Z",
+      "comp": "seriea",
+      "home": "Bologna",
+      "away": "Roma",
+      "mk": "2",
+      "p": 0.5644,
+      "est": 1.69,
+      "real": true,
+      "res": null,
+      "score": null
+     }
+    ],
+    "p": 0.4456,
+    "est": 2.028,
+    "status": "în joc"
+   }
+  }
+ ],
+ "updated": "2026-12-02T19:47:28.651Z"
+}

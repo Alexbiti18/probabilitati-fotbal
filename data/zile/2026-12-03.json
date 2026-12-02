@@ -1,0 +1,64 @@
+{
+ "day": "2026-12-03",
+ "updated": "2026-12-02T20:59:32.483Z",
+ "source": "https://www.football-data.org/",
+ "matches": [
+  {
+   "utc": "2026-12-03T20:00:00.000Z",
+   "comp": "cit",
+   "home": "Juventus",
+   "away": "Sassuolo",
+   "status": "TIMED",
+   "source": "https://www.espn.com/soccer/fixtures/_/league/ita.coppa_italia"
+  },
+  {
+   "utc": "2026-12-03T20:00:00Z",
+   "comp": "epl",
+   "home": "Tottenham Hotspur",
+   "away": "Fulham",
+   "status": "TIMED",
+   "market": {
+    "at": "2026-12-02T20:59:43.858Z",
+    "src": "https://www.football-data.co.uk/",
+    "odds": {
+     "1": 1.71,
+     "2": 4.5,
+     "X": 3.79,
+     "o25": 1.73,
+     "u25": 2.03
+    },
+    "b365": {
+     "1": 1.73,
+     "2": 5,
+     "X": 3.6
+    },
+    "margin": 0.0709,
+    "p": {
+     "1": 0.5461,
+     "2": 0.2075,
+     "12": 0.7536,
+     "X": 0.2464,
+     "1X": 0.7925,
+     "X2": 0.4539,
+     "o15": 0.7819,
+     "u15": 0.2181,
+     "o25": 0.5399,
+     "u25": 0.4601,
+     "o35": 0.3136,
+     "u35": 0.6864,
+     "gg": 0.544,
+     "ng": 0.456
+    },
+    "lam": [
+     1.8,
+     1.03
+    ]
+   },
+   "hint": {
+    "o1": "1.71",
+    "ox": "3.79",
+    "o2": "4.5"
+   }
+  }
+ ]
+}
